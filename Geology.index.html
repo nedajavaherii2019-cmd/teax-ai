@@ -1,562 +1,75 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
-
 <head>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Teax AI | Geology</title>
-
-<style>
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-}
-
-html{
-
-scroll-behavior:smooth;
-
-}
-
-body{
-
-font-family:Tahoma,sans-serif;
-
-color:#ffffff;
-
-background:
-linear-gradient(rgba(5,5,12,.88),rgba(5,5,12,.92)),
-url("background.png");
-
-background-size:cover;
-
-background-position:center;
-
-background-attachment:fixed;
-
-overflow-x:hidden;
-
-}
-
-/* هاله های بنفش */
-
-body::before{
-
-content:"";
-
-position:fixed;
-
-width:700px;
-
-height:700px;
-
-top:-250px;
-
-right:-180px;
-
-background:radial-gradient(circle,
-rgba(130,70,255,.45),
-transparent 70%);
-
-pointer-events:none;
-
-z-index:-1;
-
-}
-
-body::after{
-
-content:"";
-
-position:fixed;
-
-width:650px;
-
-height:650px;
-
-bottom:-220px;
-
-left:-180px;
-
-background:radial-gradient(circle,
-rgba(80,40,220,.35),
-transparent 70%);
-
-pointer-events:none;
-
-z-index:-1;
-
-}
-
-/* لوگو */
-
-.logo{
-
-position:fixed;
-
-top:22px;
-
-right:25px;
-
-z-index:999;
-
-}
-
-.logo img{
-
-width:82px;
-
-height:82px;
-
-border-radius:18px;
-
-filter:drop-shadow(0 0 25px rgba(140,90,255,.6));
-
-}
-
-/* دکمه بازگشت */
-
-.back{
-
-position:fixed;
-
-left:25px;
-
-top:25px;
-
-padding:14px 28px;
-
-background:rgba(255,255,255,.07);
-
-backdrop-filter:blur(20px);
-
-border:1px solid rgba(180,120,255,.35);
-
-border-radius:20px;
-
-text-decoration:none;
-
-color:white;
-
-font-size:18px;
-
-transition:.35s;
-
-box-shadow:0 0 20px rgba(120,80,255,.15);
-
-}
-
-.back:hover{
-
-background:rgba(120,80,255,.22);
-
-box-shadow:0 0 30px rgba(140,90,255,.45);
-
-transform:translateY(-3px);
-
-}
-
-/* صفحه */
-
-.container{
-
-max-width:1300px;
-
-margin:auto;
-
-padding:140px 35px 80px;
-
-}
-
-/* Hero */
-
-.hero{
-
-background:rgba(18,18,35,.45);
-
-backdrop-filter:blur(25px);
-
-border-radius:35px;
-
-padding:45px;
-
-border:1px solid rgba(170,120,255,.25);
-
-box-shadow:
-
-0 0 35px rgba(120,70,255,.15),
-
-inset 0 1px 0 rgba(255,255,255,.08);
-
-margin-bottom:40px;
-
-}
-
-.hero h1{
-
-font-size:58px;
-
-margin-bottom:18px;
-
-background:linear-gradient(90deg,#ffffff,#cfb7ff);
-
--webkit-background-clip:text;
-
--webkit-text-fill-color:transparent;
-
-}
-
-.hero p{
-
-font-size:22px;
-
-line-height:2.2;
-
-color:#dddddd;
-
-}
-
-/* کارت ها */
-
-.article{
-
-background:rgba(20,18,40,.40);
-
-backdrop-filter:blur(22px);
-
-border:1px solid rgba(180,120,255,.22);
-
-border-radius:28px;
-
-padding:35px;
-
-margin-bottom:28px;
-
-transition:.35s;
-
-box-shadow:
-
-0 0 25px rgba(120,70,255,.12);
-
-}
-
-.article:hover{
-
-transform:translateY(-6px);
-
-border-color:rgba(200,160,255,.5);
-
-box-shadow:
-
-0 0 35px rgba(150,100,255,.35);
-
-}
-
-.article h2{
-
-font-size:34px;
-
-margin-bottom:18px;
-
-color:white;
-
-}
-
-.article p{
-
-font-size:21px;
-
-line-height:2.3;
-
-color:#e5e5e5;
-
-}
-
-</style>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ردّ زمان را در سنگ‌ها، کوه‌ها و فسیل‌ها دنبال کنید.">
+<title>زمین‌شناسی | دانش‌نامهٔ تیکس</title>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/site.js"></script>
 </head>
-
-<body>
-
-<div class="logo">
-
-<img src="logo.jpeg" alt="Teax AI">
-
-</div>
-
-<a href="index.html" class="back">
-
-⬅ بازگشت
-
-</a>
-
-<div class="container">
-
-<div class="hero">
-
-<h1>🪨 زمین‌شناسی</h1>
-
-<p>
-
-به دنیای شگفت‌انگیز زمین خوش آمدید. در این بخش با تاریخ ۴٫۵۴ میلیارد ساله زمین، سنگ‌ها، کانی‌ها، آتشفشان‌ها، زلزله‌ها، فسیل‌ها و بسیاری از رازهای سیاره‌ای که روی آن زندگی می‌کنیم آشنا خواهید شد. تمامی مطالب این بخش بر اساس مفاهیم پذیرفته‌شده زمین‌شناسی و با زبانی روان تهیه شده‌اند.
-
-</p>
-
-</div>
-</p>
-
-</div></div><!-- ===== مقالات زمین شناسی ===== -->
-
-<div class="article">
-
-<h2>🌍 پیدایش زمین</h2>
-
-<p>
-
-زمین حدود <b>۴٫۵۴ میلیارد سال</b> پیش از تجمع گاز، غبار و سنگ‌های باقی‌مانده از شکل‌گیری منظومه شمسی به وجود آمد. در ابتدا، سطح زمین کاملاً مذاب بود و دمای آن به هزاران درجه سانتی‌گراد می‌رسید. با گذشت میلیون‌ها سال، پوسته زمین سرد شد، اقیانوس‌ها شکل گرفتند و شرایط برای پیدایش نخستین موجودات زنده فراهم شد.
-
-</p>
-
-</div>
-
-<div class="article">
-
-<h2>🪨 سنگ‌ها چگونه تشکیل می‌شوند؟</h2>
-
-<p>
-
-تمام سنگ‌های زمین در سه گروه اصلی قرار می‌گیرند.
-
-<br><br>
-
-<b>سنگ‌های آذرین</b> از سرد شدن مواد مذاب تشکیل می‌شوند.
-
-<br><br>
-
-<b>سنگ‌های رسوبی</b> از تجمع شن، ماسه، گل و بقایای جانداران طی میلیون‌ها سال به وجود می‌آیند.
-
-<br><br>
-
-<b>سنگ‌های دگرگونی</b> نیز هنگامی تشکیل می‌شوند که سنگ‌های قدیمی در اثر فشار و دمای زیاد تغییر ساختار پیدا کنند.
-
-</p>
-
-</div>
-
-<div class="article">
-
-<h2>💎 کانی‌ها</h2>
-
-<p>
-
-کانی‌ها مواد طبیعی با ساختار بلوری منظم هستند که بخش بزرگی از پوسته زمین را تشکیل می‌دهند.
-
-کوارتز، الماس، یاقوت، زمرد، طلا، نقره و فیروزه تنها نمونه‌ای از هزاران کانی شناخته‌شده جهان هستند.
-
-امروزه تقریباً تمام صنایع، از ساخت تلفن همراه گرفته تا هواپیما و رایانه، به کانی‌ها وابسته هستند.
-
-</p>
-
-</div>
-
-<div class="article">
-
-<h2>🌋 آتشفشان‌ها</h2>
-
-<p>
-
-آتشفشان‌ها مسیر خروج مواد مذاب از درون زمین هستند.
-
-هنگامی که فشار در اعماق زمین افزایش پیدا می‌کند، ماگما از شکاف‌های پوسته خارج شده و فوران می‌کند.
-
-بیشتر آتشفشان‌های فعال جهان در منطقه‌ای به نام <b>حلقه آتش اقیانوس آرام</b> قرار گرفته‌اند.
-
-خاکسترهای آتشفشانی با وجود خطرناک بودن، در بلندمدت یکی از حاصلخیزترین خاک‌های کشاورزی جهان را ایجاد می‌کنند.
-
-</p>
-
-</div>
-
-<div class="article">
-
-<h2>🌎 صفحات تکتونیکی</h2>
-
-<p>
-
-پوسته زمین از چندین صفحه بزرگ تشکیل شده است که دائماً در حال حرکت هستند.
-
-سرعت حرکت این صفحات معمولاً بین دو تا ده سانتی‌متر در سال است.
-
-برخورد این صفحات باعث تشکیل رشته‌کوه‌ها، زلزله‌ها و بسیاری از آتشفشان‌های فعال جهان می‌شود.
-
-</p>
-
-</div><div class="article">
-
-<h2>🦴 فسیل‌ها؛ پنجره‌ای به گذشته</h2>
-
-<p>
-
-فسیل‌ها بقایای جانوران، گیاهان یا آثار به‌جا‌مانده از آن‌ها هستند که طی میلیون‌ها سال در لایه‌های سنگی حفظ شده‌اند. مطالعه فسیل‌ها به دانشمندان کمک می‌کند تاریخ حیات روی زمین، تغییرات اقلیمی و روند تکامل موجودات زنده را بهتر درک کنند. قدیمی‌ترین فسیل‌های شناخته‌شده بیش از <b>۳٫۵ میلیارد سال</b> قدمت دارند.
-
-</p>
-
-</div>
-
-<div class="article">
-
-<h2>🦖 دایناسورها</h2>
-
-<p>
-
-دایناسورها حدود <b>۲۳۰ میلیون سال</b> پیش روی زمین ظاهر شدند و نزدیک به <b>۶۶ میلیون سال</b> پیش، احتمالاً بر اثر برخورد یک سیارک بزرگ و تغییرات شدید اقلیمی، بیشتر گونه‌های آن‌ها منقرض شدند. امروزه پرندگان نزدیک‌ترین خویشاوندان زنده دایناسورها به شمار می‌روند.
-
-</p>
-
-</div>
-
-<div class="article">
-
-<h2>⛰️ بلندترین کوه‌های زمین</h2>
-
-<p>
-
-قله اورست با ارتفاع <b>۸٬۸۴۹ متر</b> بلندترین نقطه خشکی روی زمین است. این کوه در اثر برخورد صفحه هند و صفحه اوراسیا شکل گرفته و هنوز هم هر سال چند میلی‌متر به ارتفاع آن افزوده می‌شود.
-
-</p>
-
-</div>
-
-<div class="article">
-
-<h2>💠 بزرگ‌ترین بلور طبیعی جهان</h2>
-
-<p>
-
-در غار «کریستال‌ها» در کشور مکزیک، بلورهای عظیم ژیپس کشف شده‌اند که طول برخی از آن‌ها به بیش از <b>۱۱ متر</b> و وزنشان به ده‌ها تن می‌رسد. این بلورها طی صدها هزار سال و در شرایط ویژه دما و رطوبت شکل گرفته‌اند.
-
-</p>
-
-</div>
-
-<div class="article">
-
-<h2>🏔️ غارها چگونه تشکیل می‌شوند؟</h2>
-
-<p>
-
-بسیاری از غارهای طبیعی بر اثر حل شدن سنگ‌های آهکی توسط آب‌های زیرزمینی به وجود می‌آیند. این فرآیند ممکن است میلیون‌ها سال طول بکشد. قندیل‌های آهکی که از سقف و کف غارها رشد می‌کنند، از مشهورترین پدیده‌های زمین‌شناسی هستند.
-
-</p>
-
-</div>
-
-<div class="article">
-
-<h2>🌎 شگفتی‌های زمین</h2>
-
-<p>
-
-سیاره زمین همواره در حال تغییر است. قاره‌ها جابه‌جا می‌شوند، کوه‌ها رشد می‌کنند، آتشفشان‌ها جزیره‌های جدید می‌سازند و رودخانه‌ها مسیر خود را تغییر می‌دهند. زمین‌شناسی به ما نشان می‌دهد که حتی آرام‌ترین مناظر طبیعی نیز نتیجه میلیون‌ها سال تغییر و تحول هستند.
-
-</p>
-
-</div><footer style="margin-top:60px;">
-
-<div style="
-
-background:rgba(18,18,35,.45);
-
-backdrop-filter:blur(22px);
-
-border:1px solid rgba(180,120,255,.25);
-
-border-radius:30px;
-
-padding:35px;
-
-text-align:center;
-
-box-shadow:0 0 35px rgba(130,80,255,.18);
-
-">
-
-<h2 style="margin-bottom:15px;color:#d6c2ff;">
-
-🪨 Teax AI | Geology
-
-</h2>
-
-<p style="
-
-font-size:18px;
-
-line-height:2;
-
-color:#d9d9d9;
-
-max-width:900px;
-
-margin:auto;
-
-">
-
-تمامی مطالب این بخش بر اساس مفاهیم پذیرفته‌شده علوم زمین، زمین‌شناسی، دیرینه‌شناسی و منابع علمی معتبر تهیه شده‌اند و هدف آن افزایش آگاهی و علاقه به شناخت سیاره شگفت‌انگیز زمین است.
-
-</p>
-
-<br>
-
-<p style="color:#9b8bbf;">
-
-© 2026 Teax AI - All Rights Reserved
-
-</p>
-
-</div>
-
-</footer>
-
-</div>
-
-<script>
-
-const cards=document.querySelectorAll(".article");
-
-const observer=new IntersectionObserver((entries)=>{
-
-entries.forEach(entry=>{
-
-if(entry.isIntersecting){
-
-entry.target.style.opacity="1";
-
-entry.target.style.transform="translateY(0px)";
-
-}
-
-});
-
-},{threshold:.15});
-
-cards.forEach(card=>{
-
-card.style.opacity="0";
-
-card.style.transform="translateY(50px)";
-
-card.style.transition=".8s ease";
-
-observer.observe(card);
-
-});
-
-</script>
-
-</body>
-
+<body><a class="skip" href="#main">رفتن به محتوا</a>
+<header class="mast" id="top"><div class="wrap bar">
+<a class="brand" href="index.html" aria-label="Teax AI"><span class="brand-mark" aria-hidden="true"></span><b dir="ltr">TEAX<span> AI</span></b></a>
+<div class="tools"><a class="home-link" href="index.html">صفحهٔ اصلی</a>
+<button id="theme-btn" class="control icon-btn" type="button" hidden aria-label="تغییر حالت نمایش"><svg class="icon sun" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg><svg class="icon moon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.6 8.6 0 0 1 9.5 3.5a8.7 8.7 0 1 0 11 11Z"/></svg></button>
+</div></div></header><main class="wrap reader geology" id="main" tabindex="-1">
+<nav class="crumb" aria-label="مسیر صفحه"><a href="index.html#topics">موضوع‌ها</a> <span>/</span> زمین‌شناسی</nav>
+<header class="chapter"><div><p class="eyebrow" dir="ltr" lang="en">EARTH SCIENCE &nbsp; / &nbsp; 02</p><h1>زمین‌شناسی</h1><p class="lead">ردّ زمان را در سنگ‌ها، کوه‌ها و فسیل‌ها دنبال کنید.</p></div><span class="chapter-art" aria-hidden="true"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1 20 7-12 4.5 7L16 5l7 15H1Zm3.5-6 3.5-1 3 1m2-2 3-2 3 1"/></svg></span></header>
+<div class="reading-grid"><nav class="contents" aria-label="فهرست این بخش"><p>در این بخش <span>۱۱</span></p><ol><li><a href="#earth">پیدایش زمین</a></li>
+<li><a href="#rocks">سنگ‌ها چگونه تشکیل می‌شوند؟</a></li>
+<li><a href="#minerals">کانی‌ها</a></li>
+<li><a href="#volcanoes">آتشفشان‌ها</a></li>
+<li><a href="#plates">صفحات تکتونیکی</a></li>
+<li><a href="#fossils">فسیل‌ها؛ پنجره‌ای به گذشته</a></li>
+<li><a href="#dinosaurs">دایناسورها</a></li>
+<li><a href="#mountains">بلندترین کوه‌های زمین</a></li>
+<li><a href="#crystals">بزرگ‌ترین بلور طبیعی جهان</a></li>
+<li><a href="#caves">غارها چگونه تشکیل می‌شوند؟</a></li>
+<li><a href="#planet">شگفتی‌های زمین</a></li></ol></nav>
+<div class="entries"><article id="earth" class="entry"><div class="entry-meta"><span dir="ltr">01 &nbsp; / &nbsp; 11</span><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1 20 7-12 4.5 7L16 5l7 15H1Zm3.5-6 3.5-1 3 1m2-2 3-2 3 1"/></svg></div><h2>پیدایش زمین</h2>
+<p>زمین حدود <strong>۴٫۵۴ میلیارد سال</strong> پیش از تجمع گاز، غبار و سنگ‌های باقی‌مانده از شکل‌گیری منظومه شمسی به وجود آمد. در ابتدا، سطح زمین کاملاً مذاب بود و دمای آن به هزاران درجه سانتی‌گراد می‌رسید. با گذشت میلیون‌ها سال، پوسته زمین سرد شد، اقیانوس‌ها شکل گرفتند و شرایط برای پیدایش نخستین موجودات زنده فراهم شد.</p>
+</article>
+<article id="rocks" class="entry"><div class="entry-meta"><span dir="ltr">02 &nbsp; / &nbsp; 11</span><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1 20 7-12 4.5 7L16 5l7 15H1Zm3.5-6 3.5-1 3 1m2-2 3-2 3 1"/></svg></div><h2>سنگ‌ها چگونه تشکیل می‌شوند؟</h2>
+<p>تمام سنگ‌های زمین در سه گروه اصلی قرار می‌گیرند.</p>
+<p><strong>سنگ‌های آذرین</strong> از سرد شدن مواد مذاب تشکیل می‌شوند.</p>
+<p><strong>سنگ‌های رسوبی</strong> از تجمع شن، ماسه، گل و بقایای جانداران طی میلیون‌ها سال به وجود می‌آیند.</p>
+<p><strong>سنگ‌های دگرگونی</strong> نیز هنگامی تشکیل می‌شوند که سنگ‌های قدیمی در اثر فشار و دمای زیاد تغییر ساختار پیدا کنند.</p>
+</article>
+<article id="minerals" class="entry"><div class="entry-meta"><span dir="ltr">03 &nbsp; / &nbsp; 11</span><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1 20 7-12 4.5 7L16 5l7 15H1Zm3.5-6 3.5-1 3 1m2-2 3-2 3 1"/></svg></div><h2>کانی‌ها</h2>
+<p>کانی‌ها مواد طبیعی با ساختار بلوری منظم هستند که بخش بزرگی از پوسته زمین را تشکیل می‌دهند.</p>
+<p>کوارتز، الماس، یاقوت، زمرد، طلا، نقره و فیروزه تنها نمونه‌ای از هزاران کانی شناخته‌شده جهان هستند.</p>
+<p>امروزه تقریباً تمام صنایع، از ساخت تلفن همراه گرفته تا هواپیما و رایانه، به کانی‌ها وابسته هستند.</p>
+</article>
+<article id="volcanoes" class="entry"><div class="entry-meta"><span dir="ltr">04 &nbsp; / &nbsp; 11</span><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1 20 7-12 4.5 7L16 5l7 15H1Zm3.5-6 3.5-1 3 1m2-2 3-2 3 1"/></svg></div><h2>آتشفشان‌ها</h2>
+<p>آتشفشان‌ها مسیر خروج مواد مذاب از درون زمین هستند.</p>
+<p>هنگامی که فشار در اعماق زمین افزایش پیدا می‌کند، ماگما از شکاف‌های پوسته خارج شده و فوران می‌کند.</p>
+<p>بیشتر آتشفشان‌های فعال جهان در منطقه‌ای به نام <strong>حلقه آتش اقیانوس آرام</strong> قرار گرفته‌اند.</p>
+<p>خاکسترهای آتشفشانی با وجود خطرناک بودن، در بلندمدت یکی از حاصلخیزترین خاک‌های کشاورزی جهان را ایجاد می‌کنند.</p>
+</article>
+<article id="plates" class="entry"><div class="entry-meta"><span dir="ltr">05 &nbsp; / &nbsp; 11</span><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1 20 7-12 4.5 7L16 5l7 15H1Zm3.5-6 3.5-1 3 1m2-2 3-2 3 1"/></svg></div><h2>صفحات تکتونیکی</h2>
+<p>پوسته زمین از چندین صفحه بزرگ تشکیل شده است که دائماً در حال حرکت هستند.</p>
+<p>سرعت حرکت این صفحات معمولاً بین دو تا ده سانتی‌متر در سال است.</p>
+<p>برخورد این صفحات باعث تشکیل رشته‌کوه‌ها، زلزله‌ها و بسیاری از آتشفشان‌های فعال جهان می‌شود.</p>
+</article>
+<article id="fossils" class="entry"><div class="entry-meta"><span dir="ltr">06 &nbsp; / &nbsp; 11</span><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1 20 7-12 4.5 7L16 5l7 15H1Zm3.5-6 3.5-1 3 1m2-2 3-2 3 1"/></svg></div><h2>فسیل‌ها؛ پنجره‌ای به گذشته</h2>
+<p>فسیل‌ها بقایای جانوران، گیاهان یا آثار به‌جا‌مانده از آن‌ها هستند که طی میلیون‌ها سال در لایه‌های سنگی حفظ شده‌اند. مطالعه فسیل‌ها به دانشمندان کمک می‌کند تاریخ حیات روی زمین، تغییرات اقلیمی و روند تکامل موجودات زنده را بهتر درک کنند. قدیمی‌ترین فسیل‌های شناخته‌شده بیش از <strong>۳٫۵ میلیارد سال</strong> قدمت دارند.</p>
+</article>
+<article id="dinosaurs" class="entry"><div class="entry-meta"><span dir="ltr">07 &nbsp; / &nbsp; 11</span><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1 20 7-12 4.5 7L16 5l7 15H1Zm3.5-6 3.5-1 3 1m2-2 3-2 3 1"/></svg></div><h2>دایناسورها</h2>
+<p>دایناسورها حدود <strong>۲۳۰ میلیون سال</strong> پیش روی زمین ظاهر شدند و نزدیک به <strong>۶۶ میلیون سال</strong> پیش، احتمالاً بر اثر برخورد یک سیارک بزرگ و تغییرات شدید اقلیمی، بیشتر گونه‌های آن‌ها منقرض شدند. امروزه پرندگان نزدیک‌ترین خویشاوندان زنده دایناسورها به شمار می‌روند.</p>
+</article>
+<article id="mountains" class="entry"><div class="entry-meta"><span dir="ltr">08 &nbsp; / &nbsp; 11</span><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1 20 7-12 4.5 7L16 5l7 15H1Zm3.5-6 3.5-1 3 1m2-2 3-2 3 1"/></svg></div><h2>بلندترین کوه‌های زمین</h2>
+<p>قله اورست با ارتفاع <strong>۸٬۸۴۹ متر</strong> بلندترین نقطه خشکی روی زمین است. این کوه در اثر برخورد صفحه هند و صفحه اوراسیا شکل گرفته و هنوز هم هر سال چند میلی‌متر به ارتفاع آن افزوده می‌شود.</p>
+</article>
+<article id="crystals" class="entry"><div class="entry-meta"><span dir="ltr">09 &nbsp; / &nbsp; 11</span><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1 20 7-12 4.5 7L16 5l7 15H1Zm3.5-6 3.5-1 3 1m2-2 3-2 3 1"/></svg></div><h2>بزرگ‌ترین بلور طبیعی جهان</h2>
+<p>در غار «کریستال‌ها» در کشور مکزیک، بلورهای عظیم ژیپس کشف شده‌اند که طول برخی از آن‌ها به بیش از <strong>۱۱ متر</strong> و وزنشان به ده‌ها تن می‌رسد. این بلورها طی صدها هزار سال و در شرایط ویژه دما و رطوبت شکل گرفته‌اند.</p>
+</article>
+<article id="caves" class="entry"><div class="entry-meta"><span dir="ltr">10 &nbsp; / &nbsp; 11</span><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1 20 7-12 4.5 7L16 5l7 15H1Zm3.5-6 3.5-1 3 1m2-2 3-2 3 1"/></svg></div><h2>غارها چگونه تشکیل می‌شوند؟</h2>
+<p>بسیاری از غارهای طبیعی بر اثر حل شدن سنگ‌های آهکی توسط آب‌های زیرزمینی به وجود می‌آیند. این فرآیند ممکن است میلیون‌ها سال طول بکشد. قندیل‌های آهکی که از سقف و کف غارها رشد می‌کنند، از مشهورترین پدیده‌های زمین‌شناسی هستند.</p>
+</article>
+<article id="planet" class="entry"><div class="entry-meta"><span dir="ltr">11 &nbsp; / &nbsp; 11</span><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1 20 7-12 4.5 7L16 5l7 15H1Zm3.5-6 3.5-1 3 1m2-2 3-2 3 1"/></svg></div><h2>شگفتی‌های زمین</h2>
+<p>سیاره زمین همواره در حال تغییر است. قاره‌ها جابه‌جا می‌شوند، کوه‌ها رشد می‌کنند، آتشفشان‌ها جزیره‌های جدید می‌سازند و رودخانه‌ها مسیر خود را تغییر می‌دهند. زمین‌شناسی به ما نشان می‌دهد که حتی آرام‌ترین مناظر طبیعی نیز نتیجه میلیون‌ها سال تغییر و تحول هستند.</p>
+</article>
+<nav class="reader-end" aria-label="ادامهٔ مطالعه"><a class="text-link" href="index.html#topics">همهٔ موضوع‌ها</a><a href="#top">بالای صفحه ↑</a></nav></div></div></main><footer class="wrap foot"><span dir="ltr">TEAX AI <span aria-hidden="true">/</span> دانش‌نامه</span><a href="#top">بازگشت به بالا ↑</a></footer></body>
 </html>

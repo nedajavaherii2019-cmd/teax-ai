@@ -1,405 +1,49 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Teax AI</title>
-
-<style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
-
-body{
-    background:#080810;
-    background-image:
-        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(80,40,160,0.35) 0%, transparent 70%),
-        radial-gradient(ellipse 40% 40% at 80% 20%, rgba(30,80,200,0.18) 0%, transparent 60%);
-    color:white;
-    font-family:Tahoma,sans-serif;
-    min-height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    transition:.4s;
-}
-
-/* ===== حالت روشن ===== */
-
-body.light{
-    background:#ffffff;
-    background-image:none !important;
-    color:#111;
-}
-
-body.light *{
-    color:#111;
-}
-
-body.light .main-title{
-    background:none !important;
-    -webkit-text-fill-color:#111 !important;
-    color:#111 !important;
-}
-
-body.light .message-box{
-    background:#ffffff !important;
-    color:#111 !important;
-    border:1px solid #ddd;
-    box-shadow:none;
-}
-
-body.light .btn{
-    background:#ffffff !important;
-    color:#111 !important;
-    border:1px solid #bbb;
-}
-
-body.light .btn:hover{
-    background:#ececec !important;
-}
-
-body.light .logo img{
-    filter:none;
-}
-
-.container{
-    width:90%;
-    max-width:1000px;
-    text-align:center;
-}
-
-.logo{
-    position:fixed;
-    top:20px;
-    right:25px;
-    z-index:10;
-}
-
-.logo img{
-    width:80px;
-    height:80px;
-    object-fit:contain;
-    filter:drop-shadow(0 0 18px rgba(120,60,255,0.45));
-    border-radius:18px;
-}
-
-.main-title{
-    font-size:52px;
-    margin-bottom:40px;
-    line-height:1.5;
-    background:linear-gradient(120deg,#ffffff 40%,#b39ddb 100%);
-    -webkit-background-clip:text;
-    -webkit-text-fill-color:transparent;
-    background-clip:text;
-}
-
-.message-box{
-    width:100%;
-    background:linear-gradient(135deg,#16103a 60%,#1a1040 100%);
-    border:1px solid rgba(120,80,255,0.35);
-    border-radius:25px;
-    padding:25px;
-    font-size:22px;
-    color:#ccc;
-    margin-bottom:30px;
-    box-shadow:
-        0 0 32px rgba(100,60,220,0.13),
-        inset 0 1px 0 rgba(255,255,255,0.05);
-}
-
-.buttons{
-    display:flex;
-    justify-content:center;
-    flex-wrap:wrap;
-    gap:20px;
-}
-
-.btn{
-    background:linear-gradient(135deg,#1a1040 60%,#241560 100%);
-    color:white;
-    text-decoration:none;
-    border:1px solid rgba(130,90,255,0.4);
-    padding:18px 36px;
-    border-radius:20px;
-    transition:.3s;
-    font-size:20px;
-    box-shadow:0 0 16px rgba(100,60,220,0.10);
-}
-
-.btn:hover{
-    background:linear-gradient(135deg,#2d1a6e 60%,#3a2090 100%);
-    border-color:rgba(160,120,255,0.7);
-    box-shadow:0 0 28px rgba(120,80,255,0.3);
-    transform:translateY(-2px);
-}
-
-.theme-btn{
-    position:fixed;
-    top:25px;
-    left:25px;
-    width:55px;
-    height:55px;
-    border:none;
-    border-radius:50%;
-    background:#222;
-    color:white;
-    font-size:24px;
-    cursor:pointer;
-    transition:.3s;
-    z-index:999;
-}
-
-.theme-btn:hover{
-    transform:scale(1.1);
-}
-
-.language-select{
-    position:fixed;
-    top:25px;
-    left:95px;
-    padding:10px;
-    border:none;
-    border-radius:10px;
-    background:#1a1040;
-    color:white;
-    cursor:pointer;
-}</style>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="پنج مسیر برای شناخت فضا، زمین‌شناسی، طبیعت، اقیانوس‌ها و روایت‌های رازآلود.">
+<title>تیکس | دانش‌نامهٔ علم و جهان</title>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/site.js"></script>
 </head>
-
-<body>
-
-<div class="logo">
-    <img src="logo.jpeg" alt="Teax AI Logo">
-</div>
-
-<button id="theme-btn" class="theme-btn">☀️</button>
-
-    <button id="profile-btn" class="profile-btn">👤</button>
-
-<div class="profile-box" id="profile-box">
-
-<h3 id="profile-name">کاربر</h3>
-
-<button id="change-name">
-✏️ تغییر نام
-</button>
-
-<button id="logout">
-🚪 خروج
-</button>
-
-</div>
-
-    <select id="language" class="language-select">
-    <option value="fa">🇮🇷 فارسی</option>
-    <option value="en">🇺🇸 English</option>
-</select>
-
-<div class="container">
-
-    <div class="main-title">
-        به جهانی جدید خوش آمدید
-    </div>
-
-    <div class="message-box">
-        به دنیای Teax AI خوش آمدید
-    </div>
-
-    <div class="buttons">
-
-        <a class="btn" href="space/">🚀 فضا</a>
-
-        <a class="btn" href="Geology.index.html">🌏 زمین‌شناسی</a>
-
-        <a class="btn" href="Nature.index.html">🌿 طبیعت</a>
-
-        <a class="btn" href="Oceans.index.html">🌊 دریاها</a>
-
-        <a class="btn" href="Supernatural.index.html">🔮 ماوراءالطبیعه</a>
-
-    </div>
-
-</div>
-
-<script>
-
-// کلید Space
-document.addEventListener("keydown",function(e){
-
-    if(e.code==="Space" || e.key===" "){
-        e.preventDefault();
-        window.location.href="space/";
-    }
-
-});
-
-// حالت روشن / تیره
-
-const themeBtn=document.getElementById("theme-btn");
-
-if(localStorage.getItem("theme")==="light"){
-
-    document.body.classList.add("light");
-    themeBtn.innerHTML="🌙";
-
-}else{
-
-    themeBtn.innerHTML="☀️";
-
-}
-
-themeBtn.onclick=function(){
-
-    document.body.classList.toggle("light");
-
-    if(document.body.classList.contains("light")){
-
-        themeBtn.innerHTML="🌙";
-        localStorage.setItem("theme","light");
-
-    }else{
-
-        themeBtn.innerHTML="☀️";
-        localStorage.setItem("theme","dark");
-
-    }
-
-};
-
-
-// تغییر زبان
-
-const language=document.getElementById("language");
-
-language.onchange=function(){
-
-if(this.value==="en"){
-
-document.documentElement.lang="en";
-document.documentElement.dir="ltr";
-
-document.querySelector(".main-title").textContent="Welcome to a New World";
-
-document.querySelector(".message-box").textContent="Welcome to Teax AI";
-
-const btns=document.querySelectorAll(".btn");
-
-btns[0].textContent="🚀 Space";
-btns[1].textContent="🌍 Geology";
-btns[2].textContent="🌿 Nature";
-btns[3].textContent="🌊 Oceans";
-btns[4].textContent="🔮 Supernatural";
-
-localStorage.setItem("language","en");
-
-}else{
-
-document.documentElement.lang="fa";
-document.documentElement.dir="rtl";
-
-document.querySelector(".main-title").textContent="به جهانی جدید خوش آمدید";
-
-document.querySelector(".message-box").textContent="به دنیای Teax AI خوش آمدید";
-
-const btns=document.querySelectorAll(".btn");
-
-btns[0].textContent="🚀 فضا";
-btns[1].textContent="🌏 زمین‌شناسی";
-btns[2].textContent="🌿 طبیعت";
-btns[3].textContent="🌊 دریاها";
-btns[4].textContent="🔮 ماوراءالطبیعه";
-
-localStorage.setItem("language","fa");
-
-}
-
-};
-
-
-// بارگذاری زبان ذخیره شده
-
-const savedLanguage=localStorage.getItem("language");
-
-if(savedLanguage){
-
-language.value=savedLanguage;
-language.dispatchEvent(new Event("change"));
-
-}
-
-// =========================
-// پروفایل
-// =========================
-
-const profileBtn=document.getElementById("profile-btn");
-const profileBox=document.getElementById("profile-box");
-const profileName=document.getElementById("profile-name");
-
-profileBtn.onclick=function(){
-
-    if(profileBox.style.display==="block"){
-
-        profileBox.style.display="none";
-
-    }else{
-
-        profileBox.style.display="block";
-
-    }
-
-};
-
-// اولین ورود
-
-let username=localStorage.getItem("username");
-
-if(!username){
-
-    username=prompt("نام کاربری خود را وارد کنید:");
-
-    if(username==="" || username==null){
-
-        username="کاربر";
-
-    }
-
-    localStorage.setItem("username",username);
-
-}
-
-profileName.innerHTML="👤 "+username;
-
-
-// تغییر نام
-
-document.getElementById("change-name").onclick=function(){
-
-    let newName=prompt("نام جدید را وارد کنید:");
-
-    if(newName && newName.trim()!==""){
-
-        localStorage.setItem("username",newName);
-
-        profileName.innerHTML="👤 "+newName;
-
-    }
-
-};
-
-
-// خروج
-
-document.getElementById("logout").onclick=function(){
-
-    localStorage.removeItem("username");
-
-    location.reload();
-
-};</script>
-
-</body>
+<body><a class="skip" href="#main"><span data-en="Skip to content">رفتن به محتوا</span></a>
+<header class="mast" id="top"><div class="wrap bar">
+<a class="brand" href="index.html" aria-label="Teax AI"><span class="brand-mark" aria-hidden="true"></span><b dir="ltr">TEAX<span> AI</span></b></a>
+<div class="tools"><select id="language" class="control" aria-label="زبان صفحهٔ اصلی / Homepage language" hidden><option value="fa" lang="fa">فارسی</option><option value="en" lang="en">English</option></select>
+<button id="theme-btn" class="control icon-btn" type="button" hidden aria-label="تغییر حالت نمایش"><svg class="icon sun" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg><svg class="icon moon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.6 8.6 0 0 1 9.5 3.5a8.7 8.7 0 1 0 11 11Z"/></svg></button>
+<div class="profile-wrap" id="profile" hidden><button type="button" class="control icon-btn" id="profile-btn" aria-label="تنظیمات نام نمایشی" aria-expanded="false" aria-controls="profile-panel"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg></button>
+<form class="panel" id="profile-panel" hidden><label for="username"><span data-en="Display name">نام نمایشی</span></label>
+<input id="username" name="username" maxlength="40" dir="auto" autocomplete="nickname">
+<small><span data-en="Saved only in this browser.">این نام فقط در همین مرورگر ذخیره می‌شود.</span></small>
+<div class="form-actions"><button type="submit" class="primary"><span data-en="Save">ذخیره</span></button><button type="button" id="clear-name" class="control"><span data-en="Clear name">پاک کردن نام</span></button></div></form></div></div></div></header>
+<main class="wrap" id="main" tabindex="-1">
+<section class="hero">
+<div class="sky-map" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+<div class="hero-copy"><p class="kicker"><span class="signal"></span><span data-en="The Teax field guide">دانش‌نامهٔ تیکس</span></p>
+<h1><span data-en="See the world">جهان را از نو</span><br><em><span data-en="with fresh eyes.">کشف کن.</span></em></h1>
+<p class="lead"><span data-en="From the deepest oceans to distant galaxies, every question has a place to start.">از ژرفای اقیانوس تا دوردست‌های کیهان؛ برای هر پرسش، جایی برای شروع هست.</span></p>
+<a class="primary hero-link" href="#topics"><span data-en="Explore the topics">کاوش در موضوع‌ها</span> <svg class="icon direction" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a></div>
+<div class="chart-label" aria-hidden="true" dir="ltr">FIG. 01 &nbsp; / &nbsp; CELESTIAL ATLAS</div>
+</section>
+<section id="topics" aria-labelledby="topics-title"><div class="section-heading"><div><p class="eyebrow" dir="ltr" lang="en">FIELD INDEX &nbsp; / &nbsp; 01—05</p><h2 id="topics-title"><span data-en="Explore the field guide">موضوع‌های دانش‌نامه</span></h2></div><p><span data-en="Five paths to explore · Articles in Persian">پنج مسیر برای کاوش</span></p></div>
+<div class="catalog"><a class="topic space" href="space/index.html">
+<div class="card-top"><span class="stamp"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="6.4"/><ellipse cx="12" cy="12" rx="11" ry="3.3" transform="rotate(-29 12 12)"/><path d="M18 3h3m-1.5-1.5v3"/></svg></span><span class="serial" dir="ltr" aria-hidden="true">/ 01</span></div>
+<p class="category"><span data-en="ASTRONOMY">اخترشناسی</span></p><h3><span data-en="Space">فضا</span></h3><p class="summary"><span data-en="From the birth of stars to the shape of the Milky Way.">از شکل‌گیری ستاره‌ها تا ساختار کهکشان راه شیری.</span></p><span class="card-link"><span data-en="Open chapter">ورود به بخش</span> <svg class="icon direction" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span></a>
+<a class="topic geology" href="Geology.index.html">
+<div class="card-top"><span class="stamp"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1 20 7-12 4.5 7L16 5l7 15H1Zm3.5-6 3.5-1 3 1m2-2 3-2 3 1"/></svg></span><span class="serial" dir="ltr" aria-hidden="true">/ 02</span></div>
+<p class="category"><span data-en="EARTH SCIENCE">علوم زمین</span></p><h3><span data-en="Geology">زمین‌شناسی</span></h3><p class="summary"><span data-en="Read the history of Earth in rocks, mountains and fossils.">ردّ زمان را در سنگ‌ها، کوه‌ها و فسیل‌ها دنبال کنید.</span></p><span class="card-link"><span data-en="Open chapter">ورود به بخش</span> <svg class="icon direction" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span></a>
+<a class="topic nature" href="Nature.index.html">
+<div class="card-top"><span class="stamp"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5C4 15 7 9 18 5M5.5 16.5C1.5 7 9 4 21 3c.5 10-5 17.5-15.5 13.5Z"/><path d="m9 12-.5-4m4 1 4 .5"/></svg></span><span class="serial" dir="ltr" aria-hidden="true">/ 03</span></div>
+<p class="category"><span data-en="LIFE SCIENCE">جهان زنده</span></p><h3><span data-en="Nature">طبیعت</span></h3><p class="summary"><span data-en="Explore migrating birds and the hidden life of forests.">از کوچ پرندگان تا زندگی پنهان جنگل‌ها.</span></p><span class="card-link"><span data-en="Open chapter">ورود به بخش</span> <svg class="icon direction" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span></a>
+<a class="topic oceans" href="Oceans.index.html">
+<div class="card-top"><span class="stamp"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9c3 0 3-3 5-3s3 3 5 3 3-3 5-3 3 3 5 3M2 14c3 0 3-3 5-3s3 3 5 3 3-3 5-3 3 3 5 3M2 19c3 0 3-3 5-3s3 3 5 3 3-3 5-3 3 3 5 3"/></svg></span><span class="serial" dir="ltr" aria-hidden="true">/ 04</span></div>
+<p class="category"><span data-en="MARINE SCIENCE">دنیای زیر آب</span></p><h3><span data-en="Oceans">اقیانوس‌ها</span></h3><p class="summary"><span data-en="From sunlit coral reefs to the darkest ocean trenches.">از صخره‌های مرجانی تا تاریک‌ترین گودال‌های دریا.</span></p><span class="card-link"><span data-en="Open chapter">ورود به بخش</span> <svg class="icon direction" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span></a>
+<a class="topic mystery" href="Supernatural.index.html">
+<div class="card-top"><span class="stamp"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 2.1 6.9L21 11l-6.9 2.1L12 20l-2.1-6.9L3 11l6.9-2.1L12 2Zm7 14 1 2.5 2.5 1L20 21l-1 2-1-2-2-1.5 2-1Z"/></svg></span><span class="serial" dir="ltr" aria-hidden="true">/ 05</span></div>
+<p class="category"><span data-en="FOLKLORE">افسانه و واقعیت</span></p><h3><span data-en="Supernatural">ماوراءالطبیعه</span></h3><p class="summary"><span data-en="Examine the evidence behind familiar legends.">روایت‌های مشهور را از دریچهٔ شواهد بخوانید.</span></p><span class="card-link"><span data-en="Open chapter">ورود به بخش</span> <svg class="icon direction" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span></a></div></section>
+<p id="profile-status" class="profile-status" role="status" dir="auto"></p>
+</main><footer class="wrap foot"><span dir="ltr">TEAX AI <span aria-hidden="true">/</span> <span data-en="Field guide">دانش‌نامه</span></span><a href="#top"><span data-en="Back to top ↑">بازگشت به بالا ↑</span></a></footer></body>
 </html>
