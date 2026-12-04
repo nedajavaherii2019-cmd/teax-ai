@@ -197,3 +197,21 @@ button, select { cursor: pointer; }
 .subfeature span > span { color: var(--muted); font-size: .85rem; }
 @media(min-width:961px) { .catalog { grid-template-columns: repeat(4, minmax(0,1fr)); } }
 @media(max-width:650px) { .illustrated { grid-template-columns: minmax(0,1fr); } .illustrated .plate { max-width: 420px; } }
+
+html:not([data-local-member]) body:has([data-profile-settings]):not(.account-page):not(:has(form.account-bar)) > :not(.local-entry) { display: none !important; }
+html:not([data-local-member]) body:has([data-profile-settings]):not(.account-page):not(:has(form.account-bar, .local-entry))::before { content: "برای ورود، جاوااسکریپت باید فعال باشد.  ·  Sign-in requires JavaScript."; display: block; padding: 12vh 6vw; text-align: center; color: var(--muted); }
+.local-entry { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 24px 16px; background: radial-gradient(ellipse at top, var(--elevated), var(--bg) 70%); }
+.local-card { width: min(100%, 29rem); border: 1px solid var(--line); border-radius: 18px; padding: clamp(20px, 5vw, 36px); background: var(--surface); box-shadow: var(--shadow); }
+.local-head, .local-prefs { display: flex; align-items: center; gap: 8px; }
+.local-head { justify-content: space-between; margin-bottom: 20px; }
+.local-card h1 { font-size: clamp(1.5rem, 5vw, 2.05rem); }
+.local-form, .local-profile { display: grid; gap: 8px; }
+.local-form { margin-block: 18px 10px; }
+.local-form input { min-width: 0; width: 100%; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); }
+.local-form small, .local-note, .local-profile small { color: var(--muted); }
+.local-form .primary { margin-top: 6px; }
+.local-note, .local-profile { border-block-start: 1px solid var(--line); margin-top: 14px; padding-top: 12px; font-size: .82rem; }
+.local-profile { overflow-wrap: anywhere; }
+.local-error { font-weight: bold; color: var(--text); }
+.local-alt { margin-top: 4px; }
+html[lang="en"] .local-copy[lang="fa"], html:not([lang="en"]) .local-copy[lang="en"] { display: none; }

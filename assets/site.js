@@ -9,6 +9,7 @@
     try { localStorage.setItem(key, value); } catch {}
   };
   const account = host.querySelector('.account-bar');
+  const demoModule = new URL('local-account.js', document.currentScript.src);
   const menu = document.createElement('details');
   menu.className = 'settings-menu';
   menu.innerHTML = `<summary class="control settings-trigger">
@@ -72,4 +73,15 @@
     if (!event.key || event.key === 'language' || event.key === 'theme') restore();
   });
   restore();
+  if (!account && !document.body.classList.contains('account-page')) {
+    import(demoModule.href).then(({ mount }) => mount(menu, language, light)).catch(() => {
+      const notice = document.createElement('p');
+      notice.className = 'local-entry';
+      notice.setAttribute('role', 'alert');
+      notice.textContent = root.lang === 'en'
+        ? 'The sign-in form could not load. Refresh this page to try again.'
+        : 'فرم ورود بارگیری نشد. صفحه را دوباره بارگیری کن.';
+      document.body.prepend(notice);
+    });
+  }
 })();
