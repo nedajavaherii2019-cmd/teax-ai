@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>{{ 'ساخت حساب' if join else 'ورود' }} | تیکس</title>
+<link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/account.css"></head><body class="account-page">
+<main class="account-card">
+  <div class="brand" aria-label="تیکس"><span class="brand-mark" aria-hidden="true"></span><b>TEAX<span> AI</span></b></div>
+  <p class="account-kicker">دانش‌نامهٔ علم و جهان</p>
+  <h1>{{ 'نامت را انتخاب کن' if join else 'به تیکس خوش آمدی' }}</h1>
+  <p>{{ 'این نام برای تو می‌ماند. برای ورود از دستگاه‌های دیگر هم همین نام و گذرواژه را استفاده کن.' if join else 'برای خواندن مقاله‌ها، اول وارد حسابت شو. اگر اولین بار است که می‌آیی، یک حساب بساز.' }}</p>
+  {% if error %}<p class="account-error" role="alert">{{ error }}</p>{% endif %}
+  <form method="post">
+    <input name="next" type="hidden" value="{{ target }}">
+    <label for="username">نام کاربری</label>
+    <input id="username" name="username" value="{{ name }}" dir="ltr" autocomplete="username" autocapitalize="none" spellcheck="false" required minlength="6" maxlength="32" pattern="[A-Za-z]{6,32}" aria-describedby="user-hint">
+    <small id="user-hint">۶ تا ۳۲ حرف انگلیسی؛ مثلاً <bdi>Setareh</bdi>. بزرگی و کوچکی حروف فرقی ندارد.</small>
+    <label for="password">گذرواژه</label>
+    <input id="password" name="password" type="password" dir="auto" required minlength="12" maxlength="128" autocomplete="{{ 'new-password' if join else 'current-password' }}" aria-describedby="pass-hint">
+    <small id="pass-hint">{{ 'حداقل ۱۲ نویسه. آن را در مدیر گذرواژه‌ات نگه دار؛ بازیابی خودکار ندارد.' if join else 'همان گذرواژه‌ای که هنگام ثبت‌نام انتخاب کردی.' }}</small>
+    <button class="primary" type="submit">{{ 'ساخت حساب و ورود' if join else 'ورود به تیکس' }}</button>
+  </form>
+  <p class="account-switch">{{ 'قبلاً ثبت‌نام کرده‌ای؟' if join else 'حساب نداری؟' }}
+     <a href="{{ url_for('account', mode=('login' if join else 'join'), next=target) }}">{{ 'وارد شو' if join else 'حساب بساز' }}</a></p>
+  <small>نام کاربری، زمان ثبت‌نام و زمان ورودهای موفق در سایت ثبت می‌شود.</small>
+</main></body></html>
