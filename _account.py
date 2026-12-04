@@ -121,25 +121,25 @@ def create_app(database, origin):
             return redirect(target, 303)
         name = request.form.get("username", "")
 
-        def form(message="", status=200):
+        def form(message="", status=200, english=""):
             return render_template("_account.html", join=mode == "join", target=target,
-                                   name=name, error=message), status
+                                   name=name, error=message, error_en=english), status
 
         if request.method == "GET":
             return form()
         password = request.form.get("password", "")
         if not re.fullmatch(r"[A-Za-z]{6,32}", name):
-            return form("نام کاربری باید ۶ تا ۳۲ حرف انگلیسی باشد؛ بدون فاصله، عدد یا نشانه.", 400)
+            return form("نام کاربری باید ۶ تا ۳۲ حرف انگلیسی باشد؛ بدون فاصله، عدد یا نشانه.", 400, "Use 6 to 32 English letters, without spaces, digits or symbols.")
         if not 12 <= len(password) <= 128:
-            return form("گذرواژه باید بین ۱۲ تا ۱۲۸ نویسه باشد.", 400)
+            return form("گذرواژه باید بین ۱۲ تا ۱۲۸ نویسه باشد.", 400, "Use a password of 12 to 128 characters.")
         if not take_attempt(name):
-            return form("تلاش‌های زیادی ثبت شده. پنج دقیقهٔ دیگر دوباره امتحان کن.", 429)
+            return form("تلاش‌های زیادی ثبت شده. پنج دقیقهٔ دیگر دوباره امتحان کن.", 429, "Too many attempts. Please try again in five minutes.")
         if mode == "join":
             hashed = generate_password_hash(password)
         else:
             user = db().execute("SELECT id,password_hash FROM users WHERE username=?", (name,)).fetchone()
             if not check_password_hash(user["password_hash"] if user else dummy_hash, password) or not user:
-                return form("نام کاربری یا گذرواژه درست نیست.", 401)
+                return form("نام کاربری یا گذرواژه درست نیست.", 401, "Incorrect username or password.")
         token = secrets.token_urlsafe(32)
         now = int(time.time())
         with db() as conn:
@@ -148,7 +148,7 @@ def create_app(database, origin):
                     user_id = conn.execute("INSERT INTO users(username,password_hash) VALUES(?,?)",
                                            (name, hashed)).lastrowid
                 except sqlite3.IntegrityError:
-                    return form("این نام قبلاً ثبت شده. نام دیگری انتخاب کن یا وارد حسابت شو.", 409)
+                    return form("این نام قبلاً ثبت شده. نام دیگری انتخاب کن یا وارد حسابت شو.", 409, "That name is taken. Choose another name or sign in.")
             else:
                 user_id = user["id"]
             conn.execute("DELETE FROM sessions WHERE expires<=?", (now,))
@@ -183,7 +183,7 @@ def create_app(database, origin):
         page = PAGES[path].read_text(encoding="utf-8")
         toolbar = render_template("_account-bar.html", name=user["username"])
         page = page.replace("</head>", '<link rel="stylesheet" href="/account.css"></head>', 1)
-        return make_response(page.replace('<div class="tools">', '<div class="tools">' + toolbar, 1))
+        return make_response(page.replace('<!--account-controls-->', toolbar, 1))
 
     return app
 

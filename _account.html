@@ -1,26 +1,26 @@
 <!doctype html>
 <html lang="fa" dir="rtl"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex"><title>{{ 'ساخت حساب' if join else 'ورود' }} | تیکس</title>
+<meta name="robots" content="noindex"><title data-en="{{ 'Create account' if join else 'Sign in' }} | Teax">{{ 'ساخت حساب' if join else 'ورود' }} | تیکس</title>
 <link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="/account.css"></head><body class="account-page">
+<link rel="stylesheet" href="/account.css"><script defer src="/assets/site.js"></script></head><body class="account-page">
 <main class="account-card">
-  <div class="brand" aria-label="تیکس"><span class="brand-mark" aria-hidden="true"></span><b>TEAX<span> AI</span></b></div>
-  <p class="account-kicker">دانش‌نامهٔ علم و جهان</p>
-  <h1>{{ 'نامت را انتخاب کن' if join else 'به تیکس خوش آمدی' }}</h1>
-  <p>{{ 'این نام برای تو می‌ماند. برای ورود از دستگاه‌های دیگر هم همین نام و گذرواژه را استفاده کن.' if join else 'برای خواندن مقاله‌ها، اول وارد حسابت شو. اگر اولین بار است که می‌آیی، یک حساب بساز.' }}</p>
-  {% if error %}<p class="account-error" role="alert">{{ error }}</p>{% endif %}
+  <div class="account-heading"><div class="brand" aria-label="Teax"><span class="brand-mark" aria-hidden="true"></span><b>TEAX<span> AI</span></b></div><div data-profile-settings></div></div>
+  <p class="account-kicker" data-en="Field guide to science and the world">دانش‌نامهٔ علم و جهان</p>
+  <h1 data-en="{{ 'Choose your username' if join else 'Welcome to Teax' }}">{{ 'نامت را انتخاب کن' if join else 'به تیکس خوش آمدی' }}</h1>
+  <p data-en="{{ 'This name is yours. Use it with your password to sign in on other devices.' if join else 'Sign in to read the articles. New here? Create an account.' }}">{{ 'این نام برای تو می‌ماند. برای ورود از دستگاه‌های دیگر هم همین نام و گذرواژه را استفاده کن.' if join else 'برای خواندن مقاله‌ها، اول وارد حسابت شو. اگر اولین بار است که می‌آیی، یک حساب بساز.' }}</p>
+  {% if error %}<p class="account-error" role="alert" data-en="{{ error_en }}">{{ error }}</p>{% endif %}
   <form method="post">
     <input name="next" type="hidden" value="{{ target }}">
-    <label for="username">نام کاربری</label>
+    <label for="username" data-en="Username">نام کاربری</label>
     <input id="username" name="username" value="{{ name }}" dir="ltr" autocomplete="username" autocapitalize="none" spellcheck="false" required minlength="6" maxlength="32" pattern="[A-Za-z]{6,32}" aria-describedby="user-hint">
-    <small id="user-hint">۶ تا ۳۲ حرف انگلیسی؛ مثلاً <bdi>Setareh</bdi>. بزرگی و کوچکی حروف فرقی ندارد.</small>
-    <label for="password">گذرواژه</label>
+    <small id="user-hint" data-en="6 to 32 English letters, for example Setareh. Uppercase and lowercase count as the same name.">۶ تا ۳۲ حرف انگلیسی؛ مثلاً <bdi>Setareh</bdi>. بزرگی و کوچکی حروف فرقی ندارد.</small>
+    <label for="password" data-en="Password">گذرواژه</label>
     <input id="password" name="password" type="password" dir="auto" required minlength="12" maxlength="128" autocomplete="{{ 'new-password' if join else 'current-password' }}" aria-describedby="pass-hint">
-    <small id="pass-hint">{{ 'حداقل ۱۲ نویسه. آن را در مدیر گذرواژه‌ات نگه دار؛ بازیابی خودکار ندارد.' if join else 'همان گذرواژه‌ای که هنگام ثبت‌نام انتخاب کردی.' }}</small>
-    <button class="primary" type="submit">{{ 'ساخت حساب و ورود' if join else 'ورود به تیکس' }}</button>
+    <small id="pass-hint" data-en="{{ 'At least 12 characters. Save your password; automatic recovery is not available.' if join else 'The password you chose when you registered.' }}">{{ 'حداقل ۱۲ نویسه. آن را در مدیر گذرواژه‌ات نگه دار؛ بازیابی خودکار ندارد.' if join else 'همان گذرواژه‌ای که هنگام ثبت‌نام انتخاب کردی.' }}</small>
+    <button class="primary" type="submit" data-en="{{ 'Create account and sign in' if join else 'Sign in to Teax' }}">{{ 'ساخت حساب و ورود' if join else 'ورود به تیکس' }}</button>
   </form>
-  <p class="account-switch">{{ 'قبلاً ثبت‌نام کرده‌ای؟' if join else 'حساب نداری؟' }}
-     <a href="{{ url_for('account', mode=('login' if join else 'join'), next=target) }}">{{ 'وارد شو' if join else 'حساب بساز' }}</a></p>
-  <small>نام کاربری، زمان ثبت‌نام و زمان ورودهای موفق در سایت ثبت می‌شود.</small>
+  <p class="account-switch"><span data-en="{{ 'Already registered?' if join else 'New here?' }}">{{ 'قبلاً ثبت‌نام کرده‌ای؟' if join else 'حساب نداری؟' }}</span>
+     <a data-en="{{ 'Sign in' if join else 'Create an account' }}" href="{{ url_for('account', mode=('login' if join else 'join'), next=target) }}">{{ 'وارد شو' if join else 'حساب بساز' }}</a></p>
+  <small data-en="The site records your username, registration time and successful sign-in times.">نام کاربری، زمان ثبت‌نام و زمان ورودهای موفق در سایت ثبت می‌شود.</small>
 </main></body></html>
