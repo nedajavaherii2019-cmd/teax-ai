@@ -160,3 +160,30 @@ button, select { cursor: pointer; }
   .topic { transition: border-color .16s, transform .16s; }
   .topic:hover { transform: translateY(-3px); }
 }
+.history { --tone: #f1c383; --tint: #d69a5220; }
+.physics { --tone: #a2d9ff; --tint: #6ab8e81e; }
+.backrooms { --tone: #e8d787; --tint: #b29c4125; }
+[data-theme="light"] .history { --tone: #7b4c0f; }
+[data-theme="light"] .physics { --tone: #235b83; }
+[data-theme="light"] .backrooms { --tone: #6a590a; }
+.illustrated { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .95fr); gap: clamp(18px, 4vw, 52px); }
+.plate { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
+.entry-tag { font: 700 .8rem/1.7 Tahoma, sans-serif; letter-spacing: normal; text-align: end; }
+.field-note, .route-choices details { margin-top: 18px; background: var(--tint); padding: 12px 16px; border-radius: 8px; }
+.field-note { border-inline-start: 3px solid var(--tone); }
+.field-note b, .source-link, .archive-jump { color: var(--tone); }
+.source-link, .archive-jump { display: inline-block; padding-block: 11px; font-size: .88rem; text-decoration: underline; text-underline-offset: 4px; }
+.route-choices summary, .archive-header summary { cursor: pointer; font-weight: bold; padding-block: 6px; }
+.route-choices details[open] summary { margin-bottom: 8px; }
+.archive-header { padding: 24px 0 16px; border-block-start: 1px solid var(--line); }
+.archive-header a { text-decoration: underline; }
+.subfeature { margin-top: 16px; display: flex; align-items: center; gap: 15px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.subfeature:hover { border-color: var(--tone); }
+.subfeature img { width: min(22%, 130px); height: auto; border-radius: 6px; }
+.subfeature strong, .subfeature small, .subfeature span > span { display:block; }
+.subfeature strong { font-size: 1.15rem; }
+.subfeature small, .subfeature b { color: var(--tone); }
+.subfeature b { margin-inline-start: auto; padding-inline: 6px; }
+.subfeature span > span { color: var(--muted); font-size: .85rem; }
+@media(min-width:961px) { .catalog { grid-template-columns: repeat(4, minmax(0,1fr)); } }
+@media(max-width:650px) { .illustrated { grid-template-columns: minmax(0,1fr); } .illustrated .plate { max-width: 420px; } }
