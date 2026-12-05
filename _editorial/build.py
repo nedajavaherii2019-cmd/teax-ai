@@ -50,6 +50,10 @@ def card(key, chapter, label, title, en):
             points=[(178+math.cos(step*math.pi/8)*radius*(.77 if step%2 else 1),
                      305+math.sin(step*math.pi/8)*radius*(.77 if step%2 else 1)) for step in range(16)]
             art.line(points+[points[0]],fill=tone,width=3)
+    elif chapter == "math":
+        art.ellipse((108,220,255,367),outline=tone,width=3)
+        art.line([(offset,355-(offset-181)**2//45) for offset in range(101,262)],fill=tone,width=4)
+        art.line((72,376,292,376),fill=tone,width=2)
     elif key == "physics-pendulum":
         art.line((70,192,286,192),fill=tone,width=6)
         art.arc((40,48,325,360),40,140,fill=tone,width=2)
