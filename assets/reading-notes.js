@@ -1,6 +1,11 @@
 (() => {
   const readBase = new URL('../read/',document.currentScript.src);
   const titles = {
+    "math-euclid": ["اقلیدس؛ آیا آخرین عدد اول وجود دارد؟","Euclid: is there a last prime?"],
+    "math-khwarizmi": ["خوارزمی؛ چرا مربع را کامل می‌کنیم؟","Al-Khwarizmi: why complete a square?"],
+    "math-khayyam": ["خیام؛ جواب یک معادله کجای شکل است؟","Khayyam: where in a drawing is a solution?"],
+    "math-euler": ["اویلر؛ معمای هفت پل کونیگسبرگ","Euler: the puzzle of the seven bridges"],
+    "math-mirzakhani": ["مریم میرزاخانی؛ شمارش راه‌های بسته روی یک سطح","Maryam Mirzakhani: counting loops on a surface"],
     "backrooms-camera": ["دوربین چه چیزی را به ما نمی‌گوید؟","What doesn’t the camera show us?"],
     "backrooms-door": ["دو در، دو پایان","Two doors, two endings"],
     "backrooms-forests": ["جنگل‌های اسرارآمیز","Enigmatic forests"],
@@ -64,6 +69,9 @@
     "supernatural-nostradamus": ["پیشگویی‌های نوستراداموس","The prophecies of Nostradamus"]
   };
   const connections = [
+    ["math-khwarizmi","math-khayyam","اینجا یک شکل هندسی، این بار برای معادلهٔ درجهٔ سه، جواب را نشان می‌دهد.","See how a geometric intersection can solve a cubic as well."],
+    ["math-euclid","math-euler","در هر دو مسئله، یک برهان کوتاه جای امتحان‌کردنِ حالت‌های بی‌شمار را می‌گیرد.","In both puzzles, one short proof replaces trial after trial."],
+    ["math-euler","math-mirzakhani","دو جور مسیر را مقایسه کن: یکی روی شبکه‌ای از پل‌ها و دیگری روی یک سطح خمیده.","Compare a trail on a network of bridges with a loop on a curved surface."],
     ["space-what-is-space","space-exploration","برای شناخت فضای میان سیاره‌ها، ببین ابزارها چطور از زمین به آن‌جا می‌رسند.","See how instruments reach the space between planets."],
     ["space-origin","space-galaxies","تاریخ جهان را می‌شود در شکل‌گیری کهکشان‌ها هم دنبال کرد.","Follow the history of the universe through the formation of galaxies."],
     ["space-stars","space-black-holes","سرنوشت بعضی ستاره‌های پرجرم به پیدایش یک سیاه‌چاله می‌رسد.","Some massive stars end their lives by forming black holes."],
