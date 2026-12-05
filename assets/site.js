@@ -2,14 +2,13 @@
   const host = document.querySelector('[data-profile-settings]');
   if (!host) return;
   const root = document.documentElement;
+  root.dataset.localMember = '';
   const preference = key => {
     try { return localStorage.getItem(key); } catch { return null; }
   };
   const remember = (key, value) => {
     try { localStorage.setItem(key, value); } catch {}
   };
-  const account = host.querySelector('.account-bar');
-  const demoModule = new URL('local-account.js', document.currentScript.src);
   const menu = document.createElement('details');
   menu.className = 'settings-menu';
   menu.innerHTML = `<summary class="control settings-trigger">
@@ -19,7 +18,6 @@
     <select class="control" id="site-language"><option lang="fa" value="fa">فارسی</option><option lang="en" value="en">English</option></select>
     <label class="settings-theme"><span data-en="Light mode">حالت روشن</span>
     <input type="checkbox" role="switch" id="site-light"></label></div>`;
-  if (account) menu.querySelector('.settings-panel').append(account);
   host.replaceChildren(menu);
   const language = menu.querySelector('select');
   const light = menu.querySelector('input');
@@ -73,15 +71,4 @@
     if (!event.key || event.key === 'language' || event.key === 'theme') restore();
   });
   restore();
-  if (!account && !document.body.classList.contains('account-page')) {
-    import(demoModule.href).then(({ mount }) => mount(menu, language, light)).catch(() => {
-      const notice = document.createElement('p');
-      notice.className = 'local-entry';
-      notice.setAttribute('role', 'alert');
-      notice.textContent = root.lang === 'en'
-        ? 'The sign-in form could not load. Refresh this page to try again.'
-        : 'فرم ورود بارگیری نشد. صفحه را دوباره بارگیری کن.';
-      document.body.prepend(notice);
-    });
-  }
 })();
