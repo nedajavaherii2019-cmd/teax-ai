@@ -27,9 +27,11 @@
     const chapterKey = [compact(chapter.fa), compact(chapter.en)];
     const records = [];
     for (const article of reader.querySelectorAll('article[id]')) {
+      const share = article.querySelector('.permalink')?.getAttribute('href');
+      article.querySelector('.article-tools')?.remove();
       const title = titles(article.querySelector('h2'));
       const body = [...article.querySelectorAll('[data-en]')].map(item => item.dataset.en).join(' ');
-      records.push({ title, chapter, href: path + '#' + encodeURIComponent(article.id),
+      records.push({ title, chapter, href: share ? new URL(share, path).href : path + '#' + encodeURIComponent(article.id),
         titleKey: [compact(title.fa), compact(title.en)], chapterKey,
         bodyKey: [compact(article.textContent), compact(body), compact(article.id)] });
     }
