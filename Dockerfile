@@ -4,6 +4,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt && useradd --system --uid 10001 teax
 COPY index.html *.index.html _account.py ./
 COPY assets/ assets/
+COPY read/ read/
 COPY space/index.html space/index.html
 COPY logo.jpeg space.png ./
 ENV TEAX_BIND=0.0.0.0 PORT=8080 PYTHONDONTWRITEBYTECODE=1

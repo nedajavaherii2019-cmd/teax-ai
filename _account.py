@@ -7,9 +7,12 @@ from flask import Flask, abort, redirect, send_file
 ROOT = Path(__file__).resolve().parent
 PAGES = {item.relative_to(ROOT).as_posix() for item in ROOT.glob("*.html") if not item.name.startswith("_")}
 PAGES.add("space/index.html")
+PAGES.update(item.relative_to(ROOT).as_posix() for item in (ROOT / "read").glob("*.html"))
 ASSETS = {"logo.jpeg", "space.png", "assets/site.css", "assets/site.js", "assets/search.js",
           "assets/local-account.js", "assets/mark.svg", "assets/history-plate.svg",
           "assets/physics-plate.svg", "assets/backrooms-plate.svg"}
+ASSETS.update({"assets/persian-tile.svg", "assets/timeline-objects.svg", "assets/reader.css", "assets/reader.js"})
+ASSETS.update(item.relative_to(ROOT).as_posix() for item in (ROOT / "assets/cards").glob("*.png"))
 
 
 def create_app():
