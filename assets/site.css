@@ -171,6 +171,9 @@ button, select { cursor: pointer; }
 }
 .history { --tone: #f1c383; --tint: #d69a5220; }
 .physics { --tone: #a2d9ff; --tint: #6ab8e81e; }
+.math { --tone: #eab896; --tint: #de98671c; }
+[data-theme="light"] .math { --tone: #864a26; }
+.math .plate { color: var(--tone); max-width: 100%; }
 .backrooms { --tone: #e8d787; --tint: #b29c4125; }
 [data-theme="light"] .history { --tone: #7b4c0f; }
 [data-theme="light"] .physics { --tone: #235b83; }
