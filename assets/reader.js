@@ -1,4 +1,7 @@
 (() => {
+  const notes = document.createElement('script');
+  notes.src = new URL('reading-notes.js',document.currentScript.src).href;
+  document.head.append(notes);
   const english = () => document.documentElement.lang === 'en';
   const words = pair => pair[english() ? 1 : 0];
   const faqURL = new URL('../chat.html',document.currentScript.src);
