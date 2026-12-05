@@ -8,6 +8,7 @@
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
 <script defer src="assets/site.js"></script>
+<script defer src="assets/search.js"></script>
 </head>
 <body><a class="skip" href="#main"><span data-en="Skip to content">رفتن به محتوا</span></a>
 <header class="mast" id="top"><div class="wrap bar">
@@ -23,6 +24,14 @@
 <p class="lead"><span data-en="From the deepest oceans to distant galaxies, every question has a place to start.">از ژرفای اقیانوس تا دوردست‌های کیهان؛ برای هر پرسش، جایی برای شروع هست.</span></p>
 <a class="primary hero-link" href="#topics"><span data-en="Explore the topics">کاوش در موضوع‌ها</span> <svg class="icon direction" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a></div>
 <div class="chart-label" aria-hidden="true" dir="ltr">FIG. 01 &nbsp; / &nbsp; CELESTIAL ATLAS</div>
+</section>
+<section class="article-search" role="search" aria-labelledby="search-title" data-extra-chapter="Backrooms.index.html">
+<h2 id="search-title"><label for="article-query" data-en="What do you want to discover?">چی می‌خوای کشف کنی؟</label></h2>
+<p id="search-hint" data-en="Search articles in English or Persian. Try “pendulum” or “Backrooms”.">بین مقاله‌ها به فارسی یا انگلیسی بگرد؛ مثلاً «آونگ» یا «بک‌رومز».</p>
+<div class="search-line"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input type="search" id="article-query" dir="auto" autocomplete="off" maxlength="150" aria-describedby="search-hint" aria-controls="search-hits"></div>
+<p class="search-status" role="status" aria-live="polite" aria-atomic="true"></p>
+<button class="control search-retry" type="button" hidden data-en="Try again">تلاش دوباره</button>
+<ul id="search-hits"></ul>
 </section>
 <section id="topics" aria-labelledby="topics-title"><div class="section-heading"><div><p class="eyebrow" dir="ltr" lang="en">FIELD INDEX &nbsp; / &nbsp; 01—07</p><h2 id="topics-title"><span data-en="Explore the field guide">موضوع‌های دانش‌نامه</span></h2></div><p><span data-en="Seven paths to explore · Articles in Persian">هفت مسیر برای کاوش</span></p></div>
 <div class="catalog"><a class="topic space" href="space/index.html">
