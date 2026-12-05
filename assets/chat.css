@@ -1,0 +1,12 @@
+.quick-wrap { width:min(720px,calc(100% - 32px)); margin:clamp(24px,5vw,64px) auto; }
+.quick-wrap h1 { margin:.15em 0; font-size:clamp(2rem,6vw,3.5rem); line-height:1.35; }
+.quick-wrap .intro { color:var(--muted); }
+.quick-topics { display:flex; flex-wrap:wrap; gap:6px; margin-block:18px; }
+.quick-topics a { display:inline-flex; align-items:center; min-height:44px; padding:4px 12px; border:1px solid var(--line); border-radius:9px; }
+#answers section { display:grid; gap:8px; margin-block:24px; }
+#answers h2 { scroll-margin-top:6rem; }
+#answers details { border:1px solid var(--line); border-radius:12px; padding:0 16px; background:var(--surface); }
+#answers details[open] { border-color:var(--brand); }
+#answers summary { padding:12px 0; cursor:pointer; font-weight:bold; }
+#answers summary::marker { color:var(--brand); }
+#answers a { display:inline-block; color:var(--brand); margin:6px 0 12px; text-decoration:underline; }
