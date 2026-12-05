@@ -9,6 +9,7 @@
   const fiction = ['داستان اینترنتی','Internet fiction'], folklore = ['روایت عامیانه','Folklore'];
   const evidence = ['بررسی شواهد','Examining evidence'];
   function articleType(slug) {
+    if (slug.startsWith('math-')) return ['ریاضیات','Mathematics'];
     if (slug.startsWith('history-')) return history;
     if (slug.startsWith('physics-')) return ['آزمایش فیزیک','Physics experiment'];
     if (/^backrooms-(yellow|levels|notebook|door|camera)$/.test(slug) || slug === 'supernatural-files') return fiction;
