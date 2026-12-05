@@ -207,3 +207,37 @@ button, select { cursor: pointer; }
 #search-hits { margin: 0; padding: 0; list-style: none; }
 #search-hits a { display: grid; gap: 2px; padding: 10px 4px; border-block-end: 1px solid var(--line); }
 #search-hits a:hover strong, #search-hits a:focus-visible strong { color: var(--brand); text-decoration: underline; }
+
+.starter { margin-block: clamp(26px,5vw,56px); }
+.starter .section-heading { margin: 0 0 4px; }
+.starter-intro, .shelf-hint, .shelf-empty { color: var(--muted); }
+.trail-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap:14px; margin-block-start:18px; }
+.trail-card, .trail-nav { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:18px 20px; }
+.trail-card { border-block-start:3px solid var(--brand); }
+.trail-evidence { border-block-start-color:#b98641; }
+.trail-ocean { border-block-start-color:#478ba4; }
+.trail-card h3 { font-size:1.12rem; }
+.trail-card ol { margin:10px 0 0; padding-inline-start:1.6rem; }
+.trail-card li::marker { color:var(--muted); }
+.trail-card a, .trail-nav a, .shelf-list a, .guess > a { display:inline-flex; align-items:center; min-height:44px; color:var(--brand); text-decoration:underline; text-underline-offset:.2em; }
+.trail-nav { margin-block:14px; }
+.trail-nav div, .guess-choices { display:flex; flex-wrap:wrap; gap:6px 16px; }
+.settings-panel { max-height: min(72vh, 36rem); overflow-y:auto; }
+.reading-shelf { border-block-start:1px solid var(--line); }
+.reading-shelf summary,.guess summary { cursor:pointer; padding-block:10px; min-height:44px; font-weight:700; }
+.shelf-hint, .shelf-empty { font-size:.85rem; }
+.shelf-list { list-style:none; margin:0; padding:0; }
+.shelf-list li { display:flex; align-items:center; justify-content:space-between; gap:8px; border-block-end:1px solid var(--line); }
+.shelf-list a { overflow-wrap:anywhere; }
+.shelf-remove { flex-shrink:0; border:0; background:transparent; color:var(--muted); padding:5px 8px; min-height:44px; }
+.guide-status:not(:empty) { display:block; color:var(--text); }
+.reading-kind { display:table; margin-block:12px 4px; border:1px solid var(--line); border-radius:999px; padding:2px 12px; color:var(--brand); background:var(--surface); font-size:.8rem; }
+.bookmark-action { margin-block:0 12px; }
+.bookmark-action[aria-pressed="true"], .guess-choices [aria-pressed="true"] { background:var(--elevated); border-color:var(--brand); color:var(--brand); }
+.guess { background:var(--surface); border:1px solid var(--line); border-inline-start:3px solid var(--brand); border-radius:10px; padding:0 15px; margin-block-start:20px; }
+.guess[open] { padding-block-end:12px; }
+.guess .guess-question { margin:4px 0 10px; font-weight:700; }
+.guess-choices { gap:8px; }
+.guess-choices button { text-align:start; }
+.guess .guess-result:not(:empty) { margin-block:10px 0; }
+.guess .guess-result:empty { display:none; }
