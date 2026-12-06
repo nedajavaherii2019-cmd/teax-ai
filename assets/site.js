@@ -14,13 +14,14 @@
   menu.innerHTML = `<summary class="control settings-trigger">
     <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.5"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
     <span data-en="Profile">پروفایل</span></summary>
-    <div class="settings-panel"><label for="site-language" data-en="Language">زبان</label>
+    <div class="settings-panel"><section class="reading-shelf" aria-labelledby="shelf-title">
+    <h2 id="shelf-title" tabindex="-1"><span data-en="Read later">بعداً بخون</span> <span class="shelf-count"></span></h2>
+    <ul class="shelf-list"></ul><p class="shelf-empty" data-en="No saved articles yet. Use Read later beside an article title.">هنوز مقاله‌ای ذخیره نکردی. کنار عنوان مقاله روی «بعداً بخون» بزن.</p>
+    <p class="shelf-hint" data-en="Saved in this browser.">ذخیره‌شده در همین مرورگر.</p></section>
+    <label for="site-language" data-en="Language">زبان</label>
     <select class="control" id="site-language"><option lang="fa" value="fa">فارسی</option><option lang="en" value="en">English</option></select>
     <label class="settings-theme"><span data-en="Light mode">حالت روشن</span>
-    <input type="checkbox" role="switch" id="site-light"></label>
-    <details class="reading-shelf"><summary><span data-en="Read later">بعداً بخون</span> <span class="shelf-count"></span></summary>
-    <p class="shelf-hint" data-en="Saved in this browser.">ذخیره‌شده در همین مرورگر.</p>
-    <ul class="shelf-list"></ul><p class="shelf-empty" data-en="Save an article using the button by its title.">برای ذخیره، دکمهٔ کنار عنوان مقاله رو بزن.</p></details></div>`;
+    <input type="checkbox" role="switch" id="site-light"></label></div>`;
   host.replaceChildren(menu);
   const language = menu.querySelector('select');
   const light = menu.querySelector('input');
@@ -61,7 +62,7 @@
     remember('theme', root.dataset.theme);
   });
   document.addEventListener('click', event => {
-    if (!menu.contains(event.target)) menu.open = false;
+    if (!event.composedPath().includes(menu)) menu.open = false;
   });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && menu.open) {
@@ -147,7 +148,7 @@
         remove.addEventListener('click', () => {
           const position = Array.from(list.children).indexOf(item);
           if (change(row,shelfStatus)) {
-            ((list.children[position] || list.lastElementChild)?.querySelector('button') || shelf.querySelector('summary')).focus();
+            ((list.children[position] || list.lastElementChild)?.querySelector('button') || shelf.querySelector('h2')).focus();
           }
         });
         item.append(link(articleURL(row[0]),title),remove); list.append(item);
@@ -155,7 +156,7 @@
       for (const {row,button} of entries) {
         const active = saved.some(item => item[0] === row[0]);
         button.setAttribute('aria-pressed',String(active));
-        button.textContent = active ? choose(['✓ ذخیره شد','✓ Saved']) : choose(['＋ بعداً بخون','＋ Read later']);
+        button.textContent = active ? choose(['✓ در پروفایل ذخیره شد','✓ Saved in profile']) : choose(['＋ بعداً بخون','＋ Read later']);
         button.setAttribute('aria-label',choose(['بعداً بخون: ','Read later: ']) + choose(row.slice(1)));
       }
     }
