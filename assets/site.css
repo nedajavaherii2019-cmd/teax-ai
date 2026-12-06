@@ -226,10 +226,11 @@ button, select { cursor: pointer; }
 .trail-nav { margin-block:14px; }
 .trail-nav div, .guess-choices { display:flex; flex-wrap:wrap; gap:6px 16px; }
 .settings-panel { max-height: min(72vh, 36rem); overflow-y:auto; }
-.reading-shelf { border-block-start:1px solid var(--line); }
-.reading-shelf summary,.guess summary { cursor:pointer; padding-block:10px; min-height:44px; font-weight:700; }
+.reading-shelf { border-block-end:1px solid var(--line); padding-block-end:8px; }
+.reading-shelf h2 { font-size:1rem; margin:0; color:var(--text); }
+.guess summary { cursor:pointer; padding-block:10px; min-height:44px; font-weight:700; }
 .shelf-hint, .shelf-empty { font-size:.85rem; }
-.shelf-list { list-style:none; margin:0; padding:0; }
+.shelf-list { list-style:none; margin:0; padding:0; max-height:min(30vh,14rem); overflow-y:auto; }
 .shelf-list li { display:flex; align-items:center; justify-content:space-between; gap:8px; border-block-end:1px solid var(--line); }
 .shelf-list a { overflow-wrap:anywhere; }
 .shelf-remove { flex-shrink:0; border:0; background:transparent; color:var(--muted); padding:5px 8px; min-height:44px; }
