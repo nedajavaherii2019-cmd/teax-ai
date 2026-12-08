@@ -13,6 +13,7 @@ ASSETS = {"logo.jpeg", "space.png", "assets/site.css", "assets/site.js", "assets
           "assets/physics-plate.svg", "assets/backrooms-plate.svg"}
 ASSETS.update({"assets/persian-tile.svg", "assets/timeline-objects.svg", "assets/reader.css", "assets/reader.js"})
 ASSETS.update({"assets/chat.css", "assets/reading-notes.js"})
+ASSETS.update({"assets/bridges.js", "assets/star-colours.svg", "assets/s2-orbit.svg"})
 ASSETS.update(item.relative_to(ROOT).as_posix() for item in (ROOT / "assets/cards").glob("*.png"))
 
 
