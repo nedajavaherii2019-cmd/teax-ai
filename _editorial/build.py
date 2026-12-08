@@ -5,6 +5,7 @@ import math
 import os
 import re
 import textwrap
+from datetime import date
 from bs4 import BeautifulSoup
 from PIL import Image, ImageDraw, ImageFont
 from arabic_reshaper import reshape
@@ -98,6 +99,16 @@ def block(value):
     return "<!--teax-reader-->"+value+"<!--/teax-reader-->"
 
 
+def latest_cards(source):
+    rows=[line.split("\t") for line in (EDIT/"updates.tsv").read_text("utf-8").splitlines() if line.strip()]
+    result=[]
+    for stamp, fa_date, en_date, slug, fa, en, summary, description in sorted(rows,key=lambda row:date.fromisoformat(row[0]),reverse=True)[:3]:
+        if not re.fullmatch(r"[a-z]+(?:-[a-z]+)+",slug) or not (READ/(slug+".html")).is_file():
+            raise ValueError("Unknown featured article: "+slug)
+        result.append(f'<article class="news-card"><time datetime="{stamp}" data-en="{escape(en_date)}">{escape(fa_date)}</time><h3><a href="read/{slug}.html" data-en="{escape(en)}">{escape(fa)}</a></h3><p data-en="{escape(description)}">{escape(summary)}</p></article>')
+    return re.sub(r"(?<=<!--teax-news-->).*?(?=<!--/teax-news-->)",lambda _: "\n"+"\n".join(result)+"\n",source,flags=re.S)
+
+
 def build(file):
     original=file.read_text("utf-8")
     source=re.sub(r'<!--teax-reader-->.*?<!--/teax-reader-->','',original,flags=re.S)
@@ -113,7 +124,7 @@ def build(file):
     card(slug,slug,label if slug!="index" else "دانش‌نامهٔ تیکس",label,name)
     source=source.replace("</head>",block(meta(label,desc,path if path!="index.html" else "",slug,"website") + (assets if slug!="index" else ""))+"</head>",1)
     if slug=="index":
-        write(file,source)
+        write(file,latest_cards(source))
         return
     nav=[]
     ids=[item["id"] for item in doc.select("article[id]")]
@@ -180,5 +191,5 @@ def write(path,text):
 if __name__=="__main__":
     READ.mkdir(exist_ok=True)
     CARDS.mkdir(exist_ok=True)
-    for path in [ROOT/"index.html",*sorted(ROOT.glob("*.index.html")),ROOT/"space/index.html"]:
+    for path in [*sorted(ROOT.glob("*.index.html")),ROOT/"space/index.html",ROOT/"index.html"]:
         build(path)
