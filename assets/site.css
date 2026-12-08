@@ -213,6 +213,15 @@ button, select { cursor: pointer; }
 
 .starter { margin-block: clamp(26px,5vw,56px); }
 .starter .section-heading { margin: 0 0 4px; }
+.news-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-block-start:14px }
+.news-card { padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:var(--surface) }
+.news-card time { font-size:.85rem;color:var(--muted); }
+.news-card h3 { margin:.4rem 0;font-size:1.1rem }
+.news-card a,.resume-target { color:var(--brand);text-underline-offset:.18em }
+.news-card p,.resume-section p { margin:0;color:var(--muted);line-height:1.8 }
+.resume-section { padding-block-end:10px;border-bottom:1px solid var(--line) }
+.resume-section h2 { font-size:1rem;margin:0 0 .25rem }
+.resume-section p { font-size:.85rem }
 .starter-intro, .shelf-hint, .shelf-empty { color: var(--muted); }
 .trail-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap:14px; margin-block-start:18px; }
 .trail-card, .trail-nav { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:18px 20px; }

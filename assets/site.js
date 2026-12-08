@@ -18,6 +18,8 @@
     <h2 id="shelf-title" tabindex="-1"><span data-en="Read later">بعداً بخون</span> <span class="shelf-count"></span></h2>
     <ul class="shelf-list"></ul><p class="shelf-empty" data-en="No saved articles yet. Use Read later beside an article title.">هنوز مقاله‌ای ذخیره نکردی. کنار عنوان مقاله روی «بعداً بخون» بزن.</p>
     <p class="shelf-hint" data-en="Saved in this browser.">ذخیره‌شده در همین مرورگر.</p></section>
+    <section class="resume-section" aria-labelledby="resume-title"><h2 id="resume-title" data-en="Pick up where you left off">ادامه از همین‌جا</h2>
+    <p class="resume-empty" data-en="Read an article and your place will appear here automatically.">یک مقاله بخوان؛ محل مطالعه‌ات در همین مرورگر خودکار اینجا می‌ماند.</p><a class="resume-target" hidden></a></section>
     <label for="site-language" data-en="Language">زبان</label>
     <select class="control" id="site-language"><option lang="fa" value="fa">فارسی</option><option lang="en" value="en">English</option></select>
     <label class="settings-theme"><span data-en="Light mode">حالت روشن</span>
@@ -135,7 +137,7 @@
       button.type = 'button'; status.setAttribute('role','status');
       heading.after(button,status);
       button.addEventListener('click', () => { status.textContent = ''; change(row,status); });
-      entries.push({row,button});
+      entries.push({row,button,article});
     }
     function renderShelf() {
       menu.querySelector('.shelf-count').textContent = '(' + number(saved.length) + ')';
@@ -197,6 +199,68 @@
         trailNav.replaceChildren(text,links);
       }
     }
-    return () => { renderShelf(); renderTrails(); };
+    const renderResume = initResume();
+    return () => { renderShelf(); renderTrails(); renderResume(); };
+
+    function initResume() {
+      const key = 'teax.resume.v1', target = menu.querySelector('.resume-target'), empty = menu.querySelector('.resume-empty');
+      const readPoint = () => {
+        try {
+          const point = JSON.parse(localStorage.getItem(key));
+          if (point && Array.isArray(point.row) && point.row.length===3 && validSlug(point.row[0]) &&
+            point.row.slice(1).every(word=>typeof word==='string') && Number.isInteger(point.block) &&
+            point.block>=0 && point.block<1000 && Number.isInteger(point.percent) && point.percent>=0 && point.percent<=100) return point;
+        } catch {}
+        return null;
+      };
+      function show() {
+        const point=readPoint(); target.hidden=!point; empty.hidden=!!point;
+        if (!point) { target.removeAttribute('href');return; }
+        target.href=articleURL(point.row[0])+'#resume-'+point.block+'-'+point.percent;
+        target.textContent=choose(point.row.slice(1));
+      }
+      const blocks=entry=>[...entry.article.children].filter(el=>el.matches('h1,h2,p,figure,aside.field-note,ul,ol,blockquote,section.bridge-puzzle'));
+      const guideLine=()=>Math.round(Math.min(innerHeight*.35,230));
+      let timer=0, restoring=false;
+      function save() {
+        if (restoring || menu.open || document.visibilityState==='hidden') return;
+        const line=guideLine();
+        for (const entry of entries) {
+          const rect=entry.article.getBoundingClientRect();
+          if(rect.top>line || rect.bottom<=line) continue;
+          const collection=blocks(entry); if(!collection.length)return;
+          const block=Math.max(0,collection.findLastIndex(el=>el.getBoundingClientRect().top<=line));
+          const bounds=collection[block].getBoundingClientRect();
+          const percent=Math.round(Math.min(1,Math.max(0,(line-bounds.top)/Math.max(1,bounds.height)))*100);
+          const value=JSON.stringify({row:entry.row,block,percent});
+          try { if (localStorage.getItem(key)!==value) localStorage.setItem(key,value); } catch {}
+          return;
+        }
+      }
+      function queue() { clearTimeout(timer); if(!restoring)timer=setTimeout(save,150); }
+      function restorePoint() {
+        const match=/^#resume-(\d{1,3})-(\d{1,3})$/.exec(location.hash);
+        if (!match || !document.querySelector('.solo') || !entries.length) return false;
+        const point=blocks(entries[0])[Number(match[1])]; if (!point || Number(match[2])>100)return false;
+        restoring=true;clearTimeout(timer);
+        requestAnimationFrame(()=>requestAnimationFrame(()=>{
+          const rect=point.getBoundingClientRect();
+          window.scrollTo({top:scrollY+rect.top+rect.height*Number(match[2])/100-guideLine(),behavior:'instant'});
+          restoring=false;
+        }));
+        return true;
+      }
+      if (entries.length) {
+        window.addEventListener('scroll',queue,{passive:true});
+        window.addEventListener('pagehide',save);
+        window.addEventListener('hashchange',()=>{if(!restorePoint())queue();});
+        const ready=()=>{if(!restorePoint())queue();};
+        if (document.readyState==='complete') ready(); else window.addEventListener('load',ready,{once:true});
+      }
+      menu.addEventListener('toggle',()=>{if(menu.open)show();});
+      window.addEventListener('storage',event=>{if(!event.key || event.key===key)show();});
+      window.addEventListener('pageshow',show);
+      return show;
+    }
   }
 })();

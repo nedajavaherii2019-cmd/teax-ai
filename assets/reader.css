@@ -48,6 +48,25 @@
 .reader-report label,.reader-report select { display:block; margin-block:6px; }
 @media(max-width:650px) { .history-atlas { grid-template-columns:1fr; } .atlas-map { max-height:290px; } }
 .solo article h1 { margin-block:12px; font-size:clamp(1.55rem,5vw,2.6rem); }
+.entry .field-question { color:var(--brand);font-weight:700 }
+.field-figure { margin:1.25rem 0;max-width:500px }
+.field-figure img { display:block;width:100%;height:auto;border-radius:14px }
+.field-figure figcaption { margin-top:.45rem;font-size:.9rem;color:var(--muted);line-height:1.75 }
+.bridge-puzzle { margin-block:1.5rem;padding:clamp(12px,3vw,24px);border:1px solid var(--line);border-radius:16px;background:var(--surface) }
+.bridge-puzzle h3,.bridge-intro { margin-block:0 .65rem }
+.bridge-settings,.bridge-actions { display:flex;flex-wrap:wrap;gap:.65rem;align-items:center }
+.bridge-settings label { display:flex;gap:.4rem;align-items:center }
+.bridge-map { position:relative;isolation:isolate;height:clamp(260px,62vw,330px);max-width:540px;margin:1rem auto;overflow:hidden;border-radius:12px;background:#142d40 }
+.bridge-map svg { position:absolute;inset:0;width:100%;height:100% }
+.bridge-paths path { fill:none;stroke:#a5c8d0;stroke-width:5 }
+.bridge-paths .used { stroke:#ffd080;stroke-dasharray:6 3 }
+.bridge-cross,.bridge-land { position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);font-weight:700;border-radius:50% }
+.bridge-cross { min-width:44px;min-height:44px;padding:0 3px;color:#122a36;background:#f0faf4;border:2px solid #2b5166;font:700 1rem Tahoma,sans-serif;cursor:pointer }
+.bridge-cross.used { background:#f6d59a }
+.bridge-cross[hidden] { display:none }
+.bridge-land { width:29px;height:29px;background:#172e37;color:white;border:1px solid #98c0b1 }
+.bridge-land.here { outline:3px solid #ffce80;outline-offset:2px }
+.bridge-status { min-height:3.5em }
 @media(max-width:760px) {
   .mobile-reader { display:block; position:sticky; top:4px; z-index:7; background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:0 12px; margin:10px 0; box-shadow:var(--shadow); }
   .mobile-reader summary { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
