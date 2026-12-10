@@ -28,6 +28,8 @@
   const language = menu.querySelector('select');
   const light = menu.querySelector('input');
   const siteBase = new URL('../', document.currentScript.src);
+  const brand = document.querySelector('.mast .bar > .brand');
+  if (brand && !document.querySelector('#track-player')) initHeaderMusic(brand, siteBase);
   const renderReading = initReadingGuide(menu, siteBase);
   const strings = Array.from(document.querySelectorAll('[data-en]'), element => {
     const persian = [...element.childNodes];
@@ -81,6 +83,27 @@
     if (!event.key || event.key === 'language' || event.key === 'theme') restore();
   });
   restore();
+
+  function initHeaderMusic(brand, base) {
+    const group = document.createElement('div');
+    group.className = 'brand-music';
+    const link = document.createElement('a');
+    link.className = 'music-toggle';
+    link.setAttribute('aria-label', 'صفحهٔ پخش آهنگ Rip Out Your Eyes');
+    link.setAttribute('data-en-aria-label', 'Open the music player: Rip Out Your Eyes');
+    link.innerHTML = '<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l11-3v12M9 10l11-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/></svg><span dir="ltr" lang="en">Rip Out Your Eyes</span>';
+    function updateLink() {
+      const target = new URL('music.html', base);
+      target.searchParams.set('from', location.pathname + location.search + location.hash);
+      link.href = target.href;
+    }
+    updateLink();
+    window.addEventListener('hashchange', updateLink);
+    link.addEventListener('focus', updateLink);
+    link.addEventListener('click', updateLink);
+    brand.before(group);
+    group.append(brand, link);
+  }
 
   function initReadingGuide(menu, base) {
     const trails = {

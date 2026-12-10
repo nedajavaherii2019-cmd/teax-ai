@@ -1,0 +1,24 @@
+.listening-room { width:min(100% - 32px, 760px); margin:clamp(16px,4vw,48px) auto 52px; }
+.music-tools,.transport,.performer,.track-credits { display:flex; align-items:center; gap:10px; }
+.music-tools { justify-content:space-between; margin-block-end:16px; }
+.music-tools .control,.transport .control { gap:7px; }
+[dir="ltr"] .return-arrow { transform:scaleX(-1); }
+.listening-card { overflow:hidden; background:var(--surface); border:1px solid var(--line); border-radius:20px; box-shadow:var(--shadow); }
+.track-art img { display:block; width:100%; height:auto; }
+.player-body { padding:clamp(18px,4vw,36px); }
+.player-kicker { color:var(--brand); font-size:.84rem; font-weight:700; }
+#song-title { margin-block:5px 12px; font:700 clamp(1.8rem,5.6vw,3.3rem)/1.12 "Segoe UI",Arial,sans-serif; text-align:left; }
+[dir="rtl"] #song-title { text-align:right; }
+.performer img { width:60px; height:68px; object-fit:cover; border-radius:10px; }
+.performer small,.performer strong { display:block; }
+.performer small,.track-credits { color:var(--muted); font-size:.8rem; }
+#song { display:block; width:100%; margin-block:20px 12px; direction:ltr; }
+.transport { flex-wrap:wrap; }
+.transport .control { flex:1 1 auto; }
+#music-status:not(:empty) { margin-top:8px; color:var(--brand); }
+.track-credits { margin-top:16px; flex-wrap:wrap; }
+.track-credits a { text-decoration:underline; text-underline-offset:3px; padding-block:4px; }
+@media (max-width:460px) {
+  .transport { gap:5px; }
+  .transport .control { padding-inline:7px; font-size:.8rem; }
+}
