@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rip Out Your Eyes · Marino | TEAX AI</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/music-player.css">
+  <script defer src="assets/site.js"></script>
+  <script defer src="assets/music-player.js"></script>
+</head>
+<body class="music-page">
+  <a class="skip" href="#track-player" data-en="Skip to player">رفتن به پخش‌کننده</a>
+  <header class="mast"><div class="wrap bar">
+    <a class="brand" href="index.html" aria-label="خانهٔ تیکس" data-en-aria-label="TEAX home"><span class="brand-mark" aria-hidden="true"></span><b>TEAX <span>AI</span></b></a>
+    <div class="tools"><div data-profile-settings></div></div>
+  </div></header>
+  <main id="track-player" class="listening-room" tabindex="-1">
+    <nav class="music-tools" aria-label="ابزارهای صفحه" data-en-aria-label="Page tools">
+      <a id="music-back" class="control" href="index.html"><span class="return-arrow" aria-hidden="true">→</span><span data-en="Back">برگشت</span></a>
+      <button id="music-theme" class="control" type="button" aria-pressed="false" hidden><span aria-hidden="true">☼</span><span data-en="Light mode">حالت روشن</span></button>
+    </nav>
+    <article class="listening-card" aria-labelledby="song-title">
+      <div class="track-art"><img src="assets/rip-out-your-eyes-art.jpg" width="1080" height="608" alt="تصویر سرخ‌رنگ آهنگ Rip Out Your Eyes" data-en-alt="Red artwork for Rip Out Your Eyes"></div>
+      <div class="player-body">
+        <p class="player-kicker"><span aria-hidden="true">♫</span> <span data-en="TEAX listening room">اتاق موسیقی تیکس</span></p>
+        <h1 id="song-title" dir="ltr" lang="en">Rip Out Your Eyes</h1>
+        <div class="performer"><img src="assets/marino-portrait.jpg" width="440" height="550" alt="عکس مارینو با ماسک کاغذی" data-en-alt="Marino wearing a paper mask"><div><small data-en="Artist">خواننده</small><strong data-en="Marino">مارینو</strong></div></div>
+        <audio id="song" controls preload="metadata" src="assets/rip-out-your-eyes.mp3" aria-label="پخش آهنگ Rip Out Your Eyes" data-en-aria-label="Play Rip Out Your Eyes"></audio>
+        <div id="extra-controls" class="transport" hidden>
+          <button class="control" type="button" id="rewind"><span data-en="Back 10 seconds">۱۰ ثانیه عقب</span></button>
+          <button class="control" type="button" id="stop"><span aria-hidden="true">■</span><span data-en="Stop">توقف</span></button>
+          <button class="control" type="button" id="forward"><span data-en="Forward 10 seconds">۱۰ ثانیه جلو</span></button>
+        </div>
+        <p id="music-status" role="status"></p>
+        <div class="track-credits"><a href="https://broke.ffm.to/ripoutyoureyes" data-en="Official release">صفحهٔ رسمی آهنگ</a><span aria-hidden="true">·</span><a href="https://bedunim.ir/music-translation-rip-out-your-eyes/" data-en="Image source">منبع تصاویر</a></div>
+      </div>
+    </article>
+  </main>
+</body>
+</html>
