@@ -15,10 +15,7 @@ ASSETS.update({"assets/persian-tile.svg", "assets/timeline-objects.svg", "assets
 ASSETS.update({"assets/chat.css", "assets/reading-notes.js"})
 ASSETS.update({"assets/bridges.js", "assets/star-colours.svg", "assets/s2-orbit.svg"})
 ASSETS.update(item.relative_to(ROOT).as_posix() for item in (ROOT / "assets/cards").glob("*.png"))
-ASSETS.update({"assets/rip-out-your-eyes.mp3", "assets/rip-out-your-eyes-art.jpg",
-               "assets/marino-portrait.jpg", "assets/music-player.css", "assets/music-player.js"})
-ASSETS.update({"assets/im-sorry-mom.mp3", "assets/im-sorry-mom-art.jpg",
-               "assets/devil-in-disguise.mp3", "assets/devil-in-disguise-art.jpg"})
+ASSETS.update({"assets/game.css", "assets/game-engine.js", "assets/game.js"})
 
 
 def create_app():

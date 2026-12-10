@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>قارچ‌نورد | TEAX AI</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/game.css">
+  <script defer src="assets/site.js"></script><script defer src="assets/game-engine.js"></script><script defer src="assets/game.js"></script>
+</head>
+<body>
+  <a class="skip" href="#game" data-en="Skip to game">رفتن به بازی</a>
+  <header class="mast"><div class="wrap bar">
+    <a class="brand" href="index.html" aria-label="خانهٔ تیکس" data-en-aria-label="TEAX home"><span class="brand-mark" aria-hidden="true"></span><b>TEAX <span>AI</span></b></a>
+    <div data-profile-settings></div>
+  </div></header>
+  <main id="game" class="arcade" tabindex="-1">
+    <div class="arcade-title"><div><small lang="en" dir="ltr">TEAX / ARCADE 01</small><h1 data-en="Spore Sprint">قارچ‌نورد</h1></div><a class="control" id="game-back" href="index.html" data-en="Back">برگشت</a></div>
+    <p class="game-intro" data-en="Hop between mushrooms, collect coins and reach the lantern.">روی قارچ‌ها بپر، سکه بگیر و خودت را به فانوس برسان.</p>
+    <div class="game-hud"><span><span data-en="Stage">مرحله</span> <b id="stage">۱</b></span><span><span data-en="Coins">سکه</span> <b id="coins">۰</b></span><span><span data-en="Lives">جان</span> <b id="lives">۳</b></span><button type="button" id="pause" hidden>مکث</button></div>
+    <div class="game-frame">
+      <canvas width="640" height="320" id="scene" tabindex="0" aria-label="زمین بازی قارچ‌نورد" data-en-aria-label="Spore Sprint game area" aria-describedby="game-help"></canvas>
+      <div class="game-overlay" id="overlay"><div><small id="overlay-tag" lang="en">SPORE SPRINT</small><h2 id="overlay-title">بیشهٔ شب‌تاب</h2><p id="overlay-copy">از روی شکاف‌ها بپر و از حلزون‌ها رد شو.</p><button class="primary" type="button" id="action">شروع بازی</button></div></div>
+    </div>
+    <div class="game-pad" dir="ltr"><div><button type="button" data-pad="left" aria-label="حرکت به چپ" data-en-aria-label="Move left">◀</button><button type="button" data-pad="right" aria-label="حرکت به راست" data-en-aria-label="Move right">▶</button></div><button type="button" data-pad="jump" data-en="Jump">پرش</button></div>
+    <p id="game-help" data-en="Keyboard: ← → or A/D to move, Space to jump, P to pause. On touchscreens, hold an arrow and tap Jump.">صفحه‌کلید: با فلش چپ و راست یا A و D حرکت کن، با فاصله بپر و با P مکث کن. روی موبایل یک فلش را نگه دار و «پرش» را بزن.</p>
+    <p class="game-live" aria-live="polite" id="game-message"></p>
+    <noscript>برای اجرای بازی جاوااسکریپت را فعال کن. / Enable JavaScript to play.</noscript>
+  </main>
+</body>
+</html>
