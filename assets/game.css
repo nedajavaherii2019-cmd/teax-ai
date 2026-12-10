@@ -1,0 +1,25 @@
+.arcade { width:min(940px,calc(100% - 28px)); margin:24px auto 44px; }
+.arcade-title,.game-hud,.game-pad,.game-pad>div { display:flex;align-items:center;gap:8px; }
+.arcade-title,.game-pad { justify-content:space-between; }
+.arcade-title small,.game-overlay small { font:700 .73rem/1.4 monospace;letter-spacing:.16em;color:var(--brand); }
+.arcade h1 { font-size:clamp(1.8rem,4vw,3rem);line-height:1.35; }
+.game-intro,#game-help { color:var(--muted);margin:6px 0 12px; }
+.game-hud { flex-wrap:wrap;background:var(--surface);padding:7px 12px;border:1px solid var(--line);border-radius:14px 14px 0 0; }
+.game-hud>span { padding:3px 7px;font-size:.9rem; }
+.game-hud b { color:var(--brand);font-variant-numeric:tabular-nums; }
+.game-hud button,.game-pad button { color:var(--text);background:var(--elevated);border:1px solid var(--line);border-radius:9px;min-height:44px;padding:4px 14px;font-weight:700; }
+#pause { margin-inline-start:auto; }
+.game-frame { position:relative;overflow:hidden;border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;background:#18283d; }
+#scene { width:100%;height:auto;display:block;image-rendering:pixelated; }
+#scene:focus-visible { outline-offset:-4px; }
+.game-overlay { position:absolute;inset:0;display:grid;place-items:center;background:#12213388;text-align:center;padding:5px; }
+.game-overlay>div { background:#122238f5;border:1px solid #88bdad;border-radius:12px;color:#fcf2d7;padding:clamp(6px,2.5vw,24px) clamp(12px,4vw,40px); }
+.game-overlay small { color:#a4eed8; }
+.game-overlay h2 { font-size:clamp(1.15rem,3vw,2.05rem);line-height:1.3; }
+.game-overlay p { font-size:clamp(.74rem,2vw,.98rem);margin:4px 0 10px; }
+.game-pad { margin-block:10px; }
+.game-pad button { min-width:55px;touch-action:none;user-select:none;-webkit-user-select:none; }
+.game-pad button.is-down { border-color:var(--brand);color:var(--brand); }
+.game-pad [data-pad="jump"] { color:var(--brand);min-width:80px; }
+.game-live { min-height:1.5em;color:var(--brand); }
+@media(max-width:450px){.arcade {margin-top:14px}.game-overlay small{display:none}.game-hud{gap:2px}.game-hud>span{padding:3px 4px}#game-help{font-size:.85rem}}

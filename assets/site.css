@@ -29,12 +29,12 @@ button, select { cursor: pointer; }
 .bar { min-height: 76px; justify-content: space-between; flex-wrap: wrap; padding-block: 10px; gap: 6px; }
 .brand { direction: ltr; gap: 9px; font-family: Arial, sans-serif; font-size: 20px; letter-spacing: .07em; line-height: 1; }
 .brand b span { color: var(--muted); font-weight: 500; }
-.brand-music { display:flex; align-items:center; gap:clamp(6px,1.5vw,16px); direction:rtl; position:relative; }
-html[dir="ltr"] .mast .bar:has(.brand-music) { flex-direction:row-reverse; }
-html[dir="ltr"] .mast .bar:has(.brand-music) .settings-panel { inset-inline-end:auto; inset-inline-start:0; }
-.music-toggle { display:inline-flex; align-items:center; justify-content:center; gap:7px; direction:ltr; min-width:44px; min-height:44px; padding:0 12px; border:1px solid var(--line); border-radius:24px; background:var(--surface); color:var(--brand); font-size:.8rem; white-space:nowrap; }
-.music-toggle:hover { border-color:var(--brand); }
-@media(max-width:600px) { .music-toggle { padding:0; } .music-toggle span { display:none; } }
+.brand-game { display:flex; align-items:center; gap:clamp(6px,1.5vw,16px); direction:rtl; position:relative; }
+html[dir="ltr"] .mast .bar:has(.brand-game) { flex-direction:row-reverse; }
+html[dir="ltr"] .mast .bar:has(.brand-game) .settings-panel { inset-inline-end:auto; inset-inline-start:0; }
+.game-link { display:inline-flex; align-items:center; justify-content:center; gap:7px; direction:ltr; min-width:44px; min-height:44px; padding:0 12px; border:1px solid var(--line); border-radius:24px; background:var(--surface); color:var(--brand); font-size:.8rem; white-space:nowrap; }
+.game-link:hover { border-color:var(--brand); }
+@media(max-width:600px) { .game-link { padding:0; } .game-link span { display:none; } }
 .brand-mark { width: 35px; height: 36px; background: #191815 url("../logo.jpeg") 17.6% 47.5% / 599% auto no-repeat; border-radius: 6px; }
 .tools, .form-actions { gap: 8px; }
 .control, .primary, .home-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 9px; padding: 5px 13px; }

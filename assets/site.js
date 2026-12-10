@@ -29,7 +29,7 @@
   const light = menu.querySelector('input');
   const siteBase = new URL('../', document.currentScript.src);
   const brand = document.querySelector('.mast .bar > .brand');
-  if (brand && !document.querySelector('#track-player')) initHeaderMusic(brand, siteBase);
+  if (brand) initGameLink(brand, siteBase);
   const renderReading = initReadingGuide(menu, siteBase);
   const strings = Array.from(document.querySelectorAll('[data-en]'), element => {
     const persian = [...element.childNodes];
@@ -84,25 +84,18 @@
   });
   restore();
 
-  function initHeaderMusic(brand, base) {
+  function initGameLink(brand, base) {
     const group = document.createElement('div');
-    group.className = 'brand-music';
-    const link = document.createElement('a');
-    link.className = 'music-toggle';
-    link.setAttribute('aria-label', 'فهرست آهنگ‌ها و پخش‌کنندهٔ تیکس');
-    link.setAttribute('data-en-aria-label', 'Open the TEAX music playlist');
-    link.innerHTML = '<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l11-3v12M9 10l11-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/></svg><span data-en="Music">موسیقی</span>';
-    function updateLink() {
-      const target = new URL('music.html', base);
-      target.searchParams.set('from', location.pathname + location.search + location.hash);
-      link.href = target.href;
-    }
-    updateLink();
-    window.addEventListener('hashchange', updateLink);
-    link.addEventListener('focus', updateLink);
-    link.addEventListener('click', updateLink);
+    group.className = 'brand-game';
+    const game = document.createElement('a');
+    game.className = 'game-link';
+    game.href = new URL('game.html', base).href;
+    game.setAttribute('aria-label','بازی قارچ‌نورد');
+    game.setAttribute('data-en-aria-label','Play Spore Sprint');
+    game.innerHTML = '<svg aria-hidden="true" width="21" height="19" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 4h10c2 0 3 2 4 5l1 5c.5 3-2 4-4 2l-3-3H9l-3 3c-2 2-4.5 1-4-2l1-5c1-3 2-5 4-5Z"/><path d="M7 7v5m-2.5-2.5h5m6-1.5h.1m2.5 3h.1"/></svg><span data-en="Game">بازی</span>';
+    if (location.pathname === new URL(game.href).pathname) game.setAttribute('aria-current','page');
     brand.before(group);
-    group.append(brand, link);
+    group.append(brand, game);
   }
 
   function initReadingGuide(menu, base) {
