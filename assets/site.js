@@ -89,9 +89,9 @@
     group.className = 'brand-music';
     const link = document.createElement('a');
     link.className = 'music-toggle';
-    link.setAttribute('aria-label', 'صفحهٔ پخش آهنگ Rip Out Your Eyes');
-    link.setAttribute('data-en-aria-label', 'Open the music player: Rip Out Your Eyes');
-    link.innerHTML = '<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l11-3v12M9 10l11-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/></svg><span dir="ltr" lang="en">Rip Out Your Eyes</span>';
+    link.setAttribute('aria-label', 'فهرست آهنگ‌ها و پخش‌کنندهٔ تیکس');
+    link.setAttribute('data-en-aria-label', 'Open the TEAX music playlist');
+    link.innerHTML = '<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l11-3v12M9 10l11-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/></svg><span data-en="Music">موسیقی</span>';
     function updateLink() {
       const target = new URL('music.html', base);
       target.searchParams.set('from', location.pathname + location.search + location.hash);
