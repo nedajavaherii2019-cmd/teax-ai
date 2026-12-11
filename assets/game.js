@@ -8,6 +8,12 @@
   let state = SporeGame.fresh(), jump = false, last = 0, remainder = 0, frame = 0, paintedHud = '';
   const choose = (fa,en) => document.documentElement.lang === 'en' ? en : fa;
   const number = value => value.toLocaleString(document.documentElement.lang);
+  const gameOverLines = [
+    ['یالله بابا!','Come on!'],
+    ['این‌قدر چلاغی؟','How are you still missing those jumps?'],
+    ['گم شو از بازی بیرون، چلاغ!','Get outta here, butterfingers!']
+  ];
+  let lostRuns = 0;
   const notices = {shield:['قارچ آبی گرفتی؛ یک ضربه را دفع می‌کند.','Blue mushroom: shield for one hit.'],
     gem:['بلور گرفتی؛ پنج سکه!','Crystal collected: five coins!'],
     warp:['اخگر فانوس! فقط چند قدم تا پایان مرحله مانده.','Lantern Ember! The finish is just a few steps away.'],
@@ -26,11 +32,11 @@
       ready:[choose(...state.map.name),choose('از روی شکاف‌ها بپر و از حلزون‌ها رد شو.','Jump the gaps and hop over the snails.'),choose('شروع بازی','Start game')],
       paused:[choose('بازی متوقف شد','Game paused'),choose('وقتی آماده‌ای، ادامه بده.','Resume when you’re ready.'),choose('ادامهٔ بازی','Resume game')],
       between:[choose('فانوس روشن شد!','Lantern lit!'),choose(...(SporeGame.maps[state.stage+1]||state.map).name),choose('مرحلهٔ بعد','Next stage')],
-      over:[choose('جان‌ها تمام شد','No lives left'),choose('این بار یک مسیر تازه امتحان کن.','Try a different route this time.'),choose('دوباره بازی کن','Play again')],
+      over:[choose('جان‌ها تمام شد','No lives left'),choose(...gameOverLines[Math.max(0,lostRuns-1)]),choose('دوباره بازی کن','Play again')],
       won:[choose('همهٔ فانوس‌ها روشن شدند!','Every lantern is lit!'),choose('سکه‌های تو: ','Your coins: ')+number(state.score),choose('دوباره بازی کن','Play again')]
     };
     if(panels[mode]){const [title,copy,label]=panels[mode];setText('overlay-title',title);setText('overlay-copy',copy);action.textContent=label;}
-    setText('game-message',state.notice&&notices[state.notice]?choose(...notices[state.notice]):'');
+    setText('game-message',mode==='over'?'':state.notice&&notices[state.notice]?choose(...notices[state.notice]):'');
     document.title=choose('قارچ‌نورد','Spore Sprint')+' | TEAX AI';
   }
   function rect(left,top,span,depth,color){pen.fillStyle=color;pen.fillRect(Math.round(left),Math.round(top),span,depth);}
@@ -107,6 +113,8 @@
     const held=Array.from(touches.values());
     const input={left:keys.has('ArrowLeft')||keys.has('KeyA')||held.includes('left'),right:keys.has('ArrowRight')||keys.has('KeyD')||held.includes('right'),jump};
     while(remainder>=1/60&&state.mode==='play'){SporeGame.step(state,input,1/60);input.jump=jump=false;remainder-=1/60;}
+    if(state.mode==='over')lostRuns=Math.min(lostRuns+1,gameOverLines.length);
+    if(state.mode==='won')lostRuns=0;
     draw();hud();
     if(state.mode==='play')frame=requestAnimationFrame(loop);else {clearInput();action.focus({preventScroll:true});}
   }
