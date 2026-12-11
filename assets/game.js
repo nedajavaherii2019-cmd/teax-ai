@@ -9,6 +9,8 @@
   const choose = (fa,en) => document.documentElement.lang === 'en' ? en : fa;
   const number = value => value.toLocaleString(document.documentElement.lang);
   const notices = {shield:['قارچ آبی گرفتی؛ یک ضربه را دفع می‌کند.','Blue mushroom: shield for one hit.'],
+    gem:['بلور گرفتی؛ پنج سکه!','Crystal collected: five coins!'],
+    warp:['اخگر فانوس! فقط چند قدم تا پایان مرحله مانده.','Lantern Ember! The finish is just a few steps away.'],
     shieldLost:['سپر قارچی شکست.','Your mushroom shield broke.'],checkpoint:['فانوس میانی روشن شد.','Checkpoint lit.'],
     hurt:['یک جان کم شد. دوباره تلاش کن!','One life lost. Try again!']};
   const setText = (id, value) => { const item=byId(id); if(item.textContent!==value)item.textContent=value; };
@@ -23,9 +25,9 @@
     const panels={
       ready:[choose(...state.map.name),choose('از روی شکاف‌ها بپر و از حلزون‌ها رد شو.','Jump the gaps and hop over the snails.'),choose('شروع بازی','Start game')],
       paused:[choose('بازی متوقف شد','Game paused'),choose('وقتی آماده‌ای، ادامه بده.','Resume when you’re ready.'),choose('ادامهٔ بازی','Resume game')],
-      between:[choose('فانوس روشن شد!','Lantern lit!'),choose(...SporeGame.maps[1].name),choose('مرحلهٔ بعد','Next stage')],
+      between:[choose('فانوس روشن شد!','Lantern lit!'),choose(...(SporeGame.maps[state.stage+1]||state.map).name),choose('مرحلهٔ بعد','Next stage')],
       over:[choose('جان‌ها تمام شد','No lives left'),choose('این بار یک مسیر تازه امتحان کن.','Try a different route this time.'),choose('دوباره بازی کن','Play again')],
-      won:[choose('هر دو فانوس روشن شدند!','Both lanterns are lit!'),choose('سکه‌های تو: ','Your coins: ')+number(state.score),choose('دوباره بازی کن','Play again')]
+      won:[choose('همهٔ فانوس‌ها روشن شدند!','Every lantern is lit!'),choose('سکه‌های تو: ','Your coins: ')+number(state.score),choose('دوباره بازی کن','Play again')]
     };
     if(panels[mode]){const [title,copy,label]=panels[mode];setText('overlay-title',title);setText('overlay-copy',copy);action.textContent=label;}
     setText('game-message',state.notice&&notices[state.notice]?choose(...notices[state.notice]):'');
@@ -45,7 +47,8 @@
   function draw(){
     const hero=state.player,map=state.map,time=state.clock,amber=state.stage===1;
     const camera=Math.max(0,Math.min(map.end+70-width,hero.x-width*.32));
-    const sky=pen.createLinearGradient(0,0,0,height);sky.addColorStop(0,amber?'#483450':'#213153');sky.addColorStop(1,amber?'#ec9e70':'#85bea8');pen.fillStyle=sky;pen.fillRect(0,0,width,height);
+    const skyColors=[['#213153','#85bea8'],['#483450','#ec9e70'],['#183d58','#7dcbd4'],['#242349','#9a83bd']][state.stage];
+    const sky=pen.createLinearGradient(0,0,0,height);sky.addColorStop(0,skyColors[0]);sky.addColorStop(1,skyColors[1]);pen.fillStyle=sky;pen.fillRect(0,0,width,height);
     rect(492,41,27,27,'#ffe6ad');rect(488,46,35,17,'#ffe6ad');
     for(let star=0;star<42;star++){const pos=(star*117-camera*.11)%width;rect(pos<0?pos+width:pos,12+(star*31)%135,2,2,'#e3dcb1');}
     for(let layer=0;layer<2;layer++){
@@ -65,6 +68,18 @@
     for(const coin of state.coins)if(!coin.taken){
       const bob=Math.round(Math.sin(time*3+coin.x)*2),top=coin.y-6+bob;
       rect(coin.x-4,top,8,13,'#c27f42');rect(coin.x-6,top+3,12,7,'#ffc967');rect(coin.x-3,top+1,6,11,'#ffdc7d');rect(coin.x,top+3,2,6,'#fff8b8');
+    }
+    for(const gem of state.gems)if(!gem.taken){
+      const top=gem.y+Math.round(Math.sin(time*3+gem.x)*2);
+      rect(gem.x-3,top-8,6,16,'#7546a0');rect(gem.x-6,top-4,12,8,'#c18af5');
+      rect(gem.x-3,top-6,5,7,'#f6d7ff');rect(gem.x+1,top,3,6,'#ac6ed9');
+    }
+    const ember=state.ember;
+    if(ember&&!ember.taken){
+      const top=ember.y+Math.round(Math.sin(time*3)*2);
+      rect(ember.x-4,top-10,8,20,'#9d532e');rect(ember.x-8,top-6,16,12,'#ffad56');
+      rect(ember.x-4,top-5,8,10,'#fff3a8');rect(ember.x-1,top-3,3,6,'#fffce4');
+      for(const offset of [-13,13]){rect(ember.x+offset-2,top-1,5,2,'#ffe899');rect(ember.x+offset,top-3,1,5,'#ffe899');}
     }
     const shield=state.shield;if(!shield.taken){
       rect(shield.x-4,shield.y,8,8,'#ffe1b1');rect(shield.x-9,shield.y-4,18,7,'#58cfd2');rect(shield.x-5,shield.y-8,10,6,'#95f5e4');rect(shield.x+2,shield.y-5,3,3,'#fff3ba');
