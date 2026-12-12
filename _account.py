@@ -1,7 +1,7 @@
 import os
 from pathlib import Path
 
-from flask import Flask, abort, redirect, send_file
+from flask import Flask, abort, redirect, request, send_file
 
 
 ROOT = Path(__file__).resolve().parent
@@ -16,6 +16,7 @@ ASSETS.update({"assets/chat.css", "assets/reading-notes.js"})
 ASSETS.update({"assets/bridges.js", "assets/star-colours.svg", "assets/s2-orbit.svg"})
 ASSETS.update(item.relative_to(ROOT).as_posix() for item in (ROOT / "assets/cards").glob("*.png"))
 ASSETS.update({"assets/game.css", "assets/game-engine.js", "assets/game.js"})
+ASSETS.update({"assets/web.css", "assets/web.js"})
 
 
 def create_app():
@@ -25,8 +26,13 @@ def create_app():
     def headers(response):
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Referrer-Policy"] = "same-origin"
+        search_page = request.path == "/web.html"
+        images = " https://upload.wikimedia.org https://thumb.wikimedia.org" if search_page else ""
+        sources = (" https://api.mwmbl.org https://fa.wikipedia.org https://en.wikipedia.org"
+                   " https://commons.wikimedia.org") if search_page else ""
         response.headers["Content-Security-Policy"] = (
-            "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; "
+            f"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:{images}; "
+            f"connect-src 'self'{sources}; "
             "object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'")
         return response
 
