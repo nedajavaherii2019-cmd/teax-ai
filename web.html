@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <title data-en="Teax Explorer | Web search">کاوشگر تیکس | جست‌وجوی وب</title>
+  <title data-en="Ask Teax | Web search">از تیکس بپرس | جست‌وجوی وب</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/web.css">
@@ -38,12 +38,12 @@
         <path d="m76 35 2 7 7 2-7 2-2 7-2-7-7-2 7-2zm210 74 1 5 5 1-5 1-1 5-1-5-5-1 5-1z" fill="currentColor"/>
         <circle cx="45" cy="78" r="2" fill="currentColor"/><circle cx="312" cy="91" r="1.5" fill="currentColor"/>
       </svg>
-      <h1 id="explorer-title"><a href="web.html"><span data-en="Teax Explorer">کاوشگر تیکس</span></a></h1>
-      <p class="tagline" data-en="Find websites, articles and images.">بین سایت‌ها، مقاله‌ها و تصویرها بگرد.</p>
+      <h1 id="explorer-title"><a href="web.html"><span data-en="Ask Teax">از تیکس بپرس</span></a></h1>
+      <p class="tagline" data-en="Ask a question or search the web for any topic.">سؤالت رو بنویس یا هر موضوعی رو در وب جست‌وجو کن.</p>
       <form class="omnibox" role="search" action="web.html">
         <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
         <input id="query" type="search" required maxlength="300" autocomplete="off" spellcheck="false" enterkeyhint="search" dir="auto"
-          placeholder="عبارت یا آدرس سایت" aria-label="عبارت یا آدرس سایت" data-en-aria-label="Search or enter a web address">
+          placeholder="سؤال، موضوع یا آدرس سایت" aria-label="سؤال، موضوع یا آدرس سایت" data-en-aria-label="Search or enter a web address">
         <button type="button" id="clear" aria-label="پاک کردن" data-en-aria-label="Clear" hidden>×</button>
         <button class="primary" type="submit" data-en="Search">جست‌وجو</button>
       </form>
@@ -63,6 +63,7 @@
       </nav>
       <div class="feedback"><p role="status" id="status"></p><button type="button" class="control" id="retry" data-en="Retry" hidden>تلاش دوباره</button></div>
       <div id="results"></div>
+      <a class="control" id="wider" target="_blank" rel="noreferrer noopener" hidden data-en="Search further on DuckDuckGo ↗">ادامهٔ جست‌وجو در داک‌داک‌گو ↗</a>
       <button type="button" class="control" id="more" data-en="Show more" hidden>نتایج بیشتر</button>
     </section>
     <noscript>برای جست‌وجو جاوااسکریپت را فعال کن. / Enable JavaScript to search.</noscript>

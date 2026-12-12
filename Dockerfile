@@ -2,7 +2,7 @@ FROM python:3.12-slim
 WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt && useradd --system --uid 10001 teax
-COPY index.html chat.html *.index.html _account.py ./
+COPY index.html chat.html web.html about.html admin.html article.html 404.html game.html *.index.html _account.py robots.txt sitemap.xml updates.json ./
 COPY assets/ assets/
 COPY read/ read/
 COPY space/index.html space/index.html

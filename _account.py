@@ -16,7 +16,8 @@ ASSETS.update({"assets/chat.css", "assets/reading-notes.js"})
 ASSETS.update({"assets/bridges.js", "assets/star-colours.svg", "assets/s2-orbit.svg"})
 ASSETS.update(item.relative_to(ROOT).as_posix() for item in (ROOT / "assets/cards").glob("*.png"))
 ASSETS.update({"assets/game.css", "assets/game-engine.js", "assets/game.js"})
-ASSETS.update({"assets/web.css", "assets/web.js"})
+ASSETS.update({"assets/web.css", "assets/web.js", "assets/sky.webp", "assets/library.json",
+               "assets/edition.js", "assets/studio.js", "assets/desk.css", "updates.json", "sitemap.xml", "robots.txt"})
 
 
 def create_app():
@@ -30,11 +31,17 @@ def create_app():
         images = " https://upload.wikimedia.org https://thumb.wikimedia.org" if search_page else ""
         sources = (" https://api.mwmbl.org https://fa.wikipedia.org https://en.wikipedia.org"
                    " https://commons.wikimedia.org") if search_page else ""
+        if request.path == "/admin.html":
+            sources += " https://countapi.mileshilliard.com"
         response.headers["Content-Security-Policy"] = (
             f"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:{images}; "
             f"connect-src 'self'{sources}; "
             "object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'")
         return response
+
+    @app.errorhandler(404)
+    def missing(_error):
+        return send_file(ROOT / "404.html"), 404
 
     @app.get("/")
     @app.get("/<path:resource>")

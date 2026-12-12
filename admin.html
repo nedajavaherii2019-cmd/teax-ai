@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title data-en="Editorial desk | Teax">میز تحریریه | تیکس</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/desk.css">
+<script defer src="assets/site.js"></script>
+<script defer src="assets/studio.js"></script>
+</head>
+<body>
+<a class="skip" href="#main" data-en="Skip to content">رفتن به محتوا</a>
+<header class="mast"><div class="wrap bar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><b dir="ltr">TEAX <span>AI</span></b></a><div class="tools"><a class="home-link" href="index.html" data-en="Home">خانه</a><div data-profile-settings></div></div></div></header>
+<main class="wrap desk" id="main">
+<div id="studio">
+<p class="eyebrow" dir="ltr">TEAX / STUDIO</p>
+<h1 data-en="Editorial desk">میز تحریریه</h1>
+<p class="lede" data-en="Draft here. Only a GitHub collaborator with write access can publish changes.">اینجا مقاله بنویس و پیش‌نمایشش رو ببین. انتشار فقط با دسترسی نوشتن در گیت‌هاب تیکس ممکنه.</p>
+<section class="sheet"><h2 data-en="Audience">بازدید سایت</h2>
+<div class="metrics"><div><strong id="views">—</strong><span data-en="Page views">بازدید صفحه‌ها</span></div><div><strong id="visitors">—</strong><span data-en="Browsers (estimate)">مرورگرهای یکتا (تقریبی)</span></div></div>
+<p class="note" data-en="Public counters since launch. The ranking counts opens of individual article pages.">شمارنده‌های عمومی از زمان راه‌اندازی این بخش. رتبهٔ مقاله‌ها بر اساس باز شدن صفحهٔ مستقل هر مقاله است.</p>
+<button class="control" id="refresh" data-en="Load statistics and top articles">نمایش آمار و مقاله‌های پربازدید</button>
+<p id="metric-status" role="status"></p><ol id="ranking"></ol></section>
+<section class="sheet">
+<h2 data-en="Write or edit">نوشتن و ویرایش</h2>
+<form id="editor">
+<label for="pick" data-en="Choose an article">انتخاب مقاله</label><select id="pick" disabled><option value="" data-en="New article">مقالهٔ جدید</option></select>
+<label for="topic" data-en="Chapter">بخش</label><select id="topic" required></select>
+<label for="headline" data-en="Persian title">عنوان فارسی</label><input id="headline" dir="auto" required maxlength="170">
+<label for="story" data-en="Persian text · separate paragraphs with a blank line">متن فارسی · بین بندها یک خط خالی بذار</label><textarea id="story" dir="auto" required rows="8" maxlength="40000"></textarea>
+<details><summary data-en="English version (optional)">نسخهٔ انگلیسی (اختیاری)</summary>
+<label for="english">Title</label><input id="english" dir="ltr" maxlength="170">
+<label for="translation">Text</label><textarea id="translation" dir="ltr" rows="6" maxlength="40000"></textarea></details>
+<label for="source" data-en="Additional source (HTTPS link)">لینک منبع تکمیلی</label><input id="source" type="url" pattern="https://.+" dir="ltr" placeholder="https://" maxlength="1200">
+<div class="actions"><button class="primary" type="submit" id="prepare" disabled data-en="Preview article">پیش‌نمایش مقاله</button><button class="control" id="save" type="button" data-en="Save draft on this device">ذخیرهٔ پیش‌نویس روی دستگاه</button><button class="control" type="button" id="restore" data-en="Restore draft">بازیابی پیش‌نویس</button></div>
+</form><p role="status" id="editor-status"></p></section>
+<section class="sheet" id="export" hidden><h2 data-en="Preview">پیش‌نمایش</h2><article id="draft-preview"></article>
+<p class="note" data-en="Copy this edition, open GitHub and replace the entire contents of updates.json. Review the diff and commit once. Reload this page after publication.">نسخه رو کپی کن، در گیت‌هاب تمام متن فایل updates.json رو با متن کپی‌شده جایگزین کن، تفاوت‌ها رو ببین و Commit changes رو بزن. بعد از انتشار، این صفحه رو تازه کن.</p>
+<div class="actions"><button type="button" class="primary" id="copy" data-en="1 · Copy edition">۱ · کپی نسخه</button><a class="control" href="https://github.com/nedajavaherii2019-cmd/teax-ai/edit/main/updates.json" target="_blank" rel="noopener noreferrer" data-en="2 · Open GitHub ↗">۲ · باز کردن گیت‌هاب ↗</a></div>
+<p id="copy-status" role="status"></p><textarea id="manual" readonly hidden rows="5" dir="ltr" aria-label="JSON"></textarea></section></div>
+</main>
+</body></html>
