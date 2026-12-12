@@ -40,6 +40,17 @@ html[dir="ltr"] .mast .bar:has(.brand-game) .settings-panel { inset-inline-end:a
 .control, .primary, .home-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 9px; padding: 5px 13px; }
 .control, .home-link { color: var(--text); background: var(--surface); border: 1px solid var(--line); font-size: .9rem; }
 .control:hover, .home-link:hover, .foot a:hover { color: var(--brand); }
+.web-link { gap: 7px; color: var(--brand); }
+@media(max-width:700px) {
+  .web-link { width:44px; padding:0; }
+  .web-link span { display:none; }
+  .bar:has(.web-link) .tools { flex-wrap:wrap; }
+}
+@media(max-width:500px) {
+  .bar:has(.web-link) .tools { width:100%; justify-content:space-between; }
+  .bar:has(.web-link) .brand-game { width:100%; justify-content:space-between; }
+  .bar:has(.web-link) .home-link:not(.web-link) { flex:1; padding-inline:5px; }
+}
 .icon-btn { width: 44px; padding: 0; }
 .icon-btn .icon { width: 19px; height: 19px; }
 .moon, [data-theme="light"] .sun { display: none; }
