@@ -41,15 +41,10 @@ html[dir="ltr"] .mast .bar:has(.brand-game) .settings-panel { inset-inline-end:a
 .control, .home-link { color: var(--text); background: var(--surface); border: 1px solid var(--line); font-size: .9rem; }
 .control:hover, .home-link:hover, .foot a:hover { color: var(--brand); }
 .web-link { gap: 7px; color: var(--brand); }
-@media(max-width:700px) {
-  .web-link { width:44px; padding:0; }
-  .web-link span { display:none; }
-  .bar:has(.web-link) .tools { flex-wrap:wrap; }
-}
 @media(max-width:500px) {
   .bar:has(.web-link) .tools { width:100%; justify-content:space-between; }
   .bar:has(.web-link) .brand-game { width:100%; justify-content:space-between; }
-  .bar:has(.web-link) .home-link:not(.web-link) { flex:1; padding-inline:5px; }
+  .web-link { flex:1; padding-inline:5px; }
 }
 .icon-btn { width: 44px; padding: 0; }
 .icon-btn .icon { width: 19px; height: 19px; }
@@ -71,7 +66,7 @@ html[dir="ltr"] .mast .bar:has(.brand-game) .settings-panel { inset-inline-end:a
 .profile-status { margin-block: 16px; color: var(--brand); overflow-wrap: anywhere; }
 .primary { background: #a0efd0; color: #102d22; border: 1px solid transparent; font-weight: 700; }
 .primary:hover { background: #bbffdf; }
-.hero { margin-block-start: 28px; isolation: isolate; position: relative; overflow: hidden; background: #0b1925 url("../space.png") left center / cover no-repeat; color: #fff; border-radius: 20px; border: 1px solid #334754; min-height: 350px; display: flex; align-items: center; }
+.hero { margin-block-start: 28px; isolation: isolate; position: relative; overflow: hidden; background: #0b1925 url("sky.webp") left center / cover no-repeat; color: #fff; border-radius: 20px; border: 1px solid #334754; min-height: 350px; display: flex; align-items: center; }
 .hero::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(270deg, #0b1e27 5%, #0b1e27f4 32%, #0b1e2780 67%, #07151d22); }
 [dir="ltr"] .hero::before { background: linear-gradient(90deg, #0b1e27 5%, #0b1e27f4 32%, #0b1e2780 67%, #07151d22); }
 .hero-copy { position: relative; padding: clamp(28px, 5vw, 72px); width: min(65%, 720px); }

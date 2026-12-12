@@ -280,3 +280,56 @@
     }
   }
 })();
+const TeaxLibrary = (() => {
+  const base = new URL('../', document.currentScript.src);
+  const local = path => new URL(path,base).href;
+  const link = item => local(item.added ? 'article.html?id=' + item.id : 'read/' + item.id + '.html');
+  async function read(path) {
+    const response = await fetch(local(path),{mode:'same-origin',cache:'no-cache'});
+    if (!response.ok) throw Error('Unavailable');
+    const rows = await response.json();
+    if (!Array.isArray(rows)) throw Error('Invalid content');
+    return rows;
+  }
+  const updates = () => read('updates.json');
+  const articles = async supplied => {
+    const [library, changes] = await Promise.all([read('assets/library.json'), supplied || updates()]);
+    const items = new Map(library.map(item => [item.id,item]));
+    for (const item of changes) items.set(item.id,item);
+    return [...items.values()];
+  };
+  const endpoint = 'https://countapi.mileshilliard.com/api/v1/';
+  async function count(key, action = 'get') {
+    const response = await fetch(endpoint + action + '/teaxir_71c4_' + key,
+      {credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(8000)});
+    if (response.status === 404 && action === 'get') return 0;
+    if (!response.ok) throw Error('Counter unavailable');
+    const result = await response.json();
+    if (!Number.isFinite(result.value)) throw Error('Count unavailable');
+    return result.value;
+  }
+  const hit = key => count(key,'hit').catch(() => null);
+  function visit() {
+    hit('views');
+    const slug = location.pathname.match(/\/read\/([a-z-]+)\.html$/)?.[1];
+    if (slug) hit('article_' + slug);
+    try {
+      if (!localStorage.getItem('teax.counted.v1')) {
+        hit('visitors').then(value => { if (value !== null) localStorage.setItem('teax.counted.v1','1'); }).catch(() => {});
+      }
+    } catch {}
+  }
+  const live = ['teax-ai.ir','www.teax-ai.ir'].includes(location.hostname) && !document.querySelector('#studio') &&
+    navigator.doNotTrack !== '1' && !navigator.globalPrivacyControl;
+  if (live) {
+    if (document.visibilityState === 'visible') visit();
+    else document.addEventListener('visibilitychange',visit,{once:true});
+  }
+  if (document.querySelector('main.reader, .article-search, [data-edition]')) {
+    const script = document.createElement('script');
+    script.src = local('assets/edition.js');
+    document.head.append(script);
+  }
+  return {link,articles,updates,local,count,trackArticle:id => live && hit('article_' + id)};
+})();
+

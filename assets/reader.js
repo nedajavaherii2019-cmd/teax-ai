@@ -65,7 +65,7 @@
     function render() {
       badge.textContent = words(articleType(slug)); toggle.textContent = words(['اول حدس بزن','Guess first']);
       prompt.textContent = quiz ? words(quiz.question) : state === 'error' ? words(['سؤال باز نشد.','The question could not be loaded.']) : words(['در حال باز کردن سؤال…','Loading question…']);
-      group.hidden = !quiz; fallback.hidden = state !== 'error'; fallback.textContent = words(['سؤال را در «از تیکس بپرس» بخوان','Read this question in Ask Teax']);
+      group.hidden = !quiz; fallback.hidden = state !== 'error'; fallback.textContent = words(['سؤال را در بخش سؤال‌های مقاله‌ها بخوان','Open the article question']);
       if (!quiz) return;
       buttons.forEach((button,index) => {
         const key = options[index]; button.textContent = words(quiz[key]);

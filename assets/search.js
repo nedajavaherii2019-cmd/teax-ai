@@ -4,9 +4,7 @@
   const list = box.querySelector('ul');
   const status = box.querySelector('[role="status"]');
   const retry = box.querySelector('button');
-  const paths = [...new Set([...document.querySelectorAll('.catalog .topic')].map(link => link.href)
-    .concat(new URL(box.dataset.extraChapter, document.baseURI).href))];
-  const chapters = new Map();
+  let records = [];
   let loading = false;
   let attempted = false;
 
@@ -16,34 +14,18 @@
       .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
   }
   const compact = text => normalize(text).replaceAll(' ', '');
-  const titles = heading => ({ fa: heading.textContent.trim(), en: heading.dataset.en || heading.textContent.trim() });
-  async function readChapter(path) {
-    const response = await fetch(path, { mode: 'same-origin' });
-    if (!response.ok) throw new Error('unavailable');
-    const page = new DOMParser().parseFromString(await response.text(), 'text/html');
-    const reader = page.querySelector('main.reader');
-    if (!reader) throw new Error('unavailable');
-    const chapter = titles(reader.querySelector('h1'));
-    const chapterKey = [compact(chapter.fa), compact(chapter.en)];
-    const records = [];
-    for (const article of reader.querySelectorAll('article[id]')) {
-      const share = article.querySelector('.permalink')?.getAttribute('href');
-      article.querySelector('.article-tools')?.remove();
-      const title = titles(article.querySelector('h2'));
-      const body = [...article.querySelectorAll('[data-en]')].map(item => item.dataset.en).join(' ');
-      records.push({ title, chapter, href: share ? new URL(share, path).href : path + '#' + encodeURIComponent(article.id),
-        titleKey: [compact(title.fa), compact(title.en)], chapterKey,
-        bodyKey: [compact(article.textContent), compact(body), compact(article.id)] });
-    }
-    if (!records.length) throw new Error('unavailable');
-    return records;
-  }
   async function load() {
     attempted = loading = true;
     render();
-    await Promise.allSettled(paths.filter(path => !chapters.has(path)).map(async path => {
-      chapters.set(path, await readChapter(path));
-    }));
+    try {
+      records = (await TeaxLibrary.articles()).map(item => ({
+        title:{fa:item.title[0], en:item.title[1]},
+        chapter:{fa:item.topic[0], en:item.topic[1]},
+        href:TeaxLibrary.link(item), titleKey:item.title.map(compact),
+        chapterKey:item.topic.map(compact),
+        bodyKey:[compact(item.body.flat().join(' ')),compact(item.id)]
+      }));
+    } catch { records = []; }
     loading = false;
     render();
   }
@@ -73,7 +55,7 @@
     }
     const words = query.split(' ');
     const phrase = words.join('');
-    const hits = paths.flatMap(path => chapters.get(path) || []).map(record => ({ record, rank: score(record, words, phrase) }))
+    const hits = records.map(record => ({ record, rank: score(record, words, phrase) }))
       .filter(hit => hit.rank).sort((left, right) => right.rank - left.rank);
     for (const { record } of hits) {
       const item = document.createElement('li');
@@ -90,9 +72,9 @@
     const count = hits.length.toLocaleString(lang);
     const message = hits.length ? (en ? count + (hits.length === 1 ? ' result' : ' results') : count + ' نتیجه')
       : (en ? 'No matches. Try another word.' : 'نتیجه‌ای پیدا نشد. واژهٔ دیگری امتحان کن.');
-    if (chapters.size < paths.length) {
+    if (!records.length) {
       status.textContent = (hits.length ? message + ' · ' : '') +
-        (en ? 'Some chapters could not load.' : 'بعضی بخش‌ها بارگیری نشدند.');
+        (en ? 'Could not load the article index.' : 'فهرست مقاله‌ها بارگیری نشد.');
       retry.hidden = false;
     } else status.textContent = message;
   }

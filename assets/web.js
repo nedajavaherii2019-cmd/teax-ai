@@ -71,8 +71,10 @@
 
   async function wiki(text, signal) {
     const language = /\p{Script=Arabic}/u.test(text) ? 'fa' : 'en';
+    const keywords = text.replace(/[؟?!.،]+$/u, '').replace(/^(?:چگونه|چطور|چرا|آیا|what is|what are|who is|who was|how does|why is)\s+/iu, '')
+      .replace(/\s+(?:چیست|کیست|کجاست|چیه|کیه|کجاست|است|بود|هست|هستند|یعنی چه|چه کسی بود)$/u, '').trim();
     const pages = await mediaSearch(language + '.wikipedia.org', {
-      gsrsearch:text, gsrlimit:10, prop:'extracts|info|langlinks', inprop:'url',
+      gsrsearch:keywords || text, gsrlimit:10, prop:'extracts|info|langlinks', inprop:'url',
       exintro:1, explaintext:1, exchars:330, exlimit:10, lllang:'en'
     }, signal);
     return pages.map(page => ({
@@ -156,7 +158,7 @@
   }
 
   function render() {
-    input.placeholder = choose('عبارت یا آدرس سایت', 'Search or enter a web address');
+    input.placeholder = choose('سؤال، موضوع یا آدرس سایت', 'Search or enter a web address');
     byId('clear').hidden = !input.value;
     byId('findings').hidden = !query;
     document.querySelector('.explorer').classList.toggle('has-query', !!query);
@@ -164,6 +166,8 @@
     results.replaceChildren();
     status.textContent = '';
     byId('retry').hidden = byId('more').hidden = true;
+    const wider = byId('wider');
+    wider.hidden = true;
     if (!query) return;
     const address = addressFor(query);
     document.querySelector('.filters').hidden = !!address;
@@ -185,6 +189,8 @@
       if (!unique.has(key)) unique.set(key, row);
     }
     for (const item of [...unique.values()].slice(0, count)) results.append(card(item));
+    wider.hidden = pending && !unique.size;
+    wider.href = 'https://duckduckgo.com/?' + new URLSearchParams({q:query, ...(filter === 'images' ? {ia:'images'} : {})});
     byId('more').hidden = unique.size <= count;
     byId('retry').hidden = !failed;
     if (pending) status.textContent = choose('در حال جست‌وجو…', 'Searching…');
@@ -208,7 +214,7 @@
   }
 
   function search(text, category = 'all') {
-    const cleaned = text.trim();
+    const cleaned = text.trim().replace(/\s+/g, ' ');
     if (cleaned === query && category === filter) {
       for (const name of selectedSources()) if (sources.get(name)?.failed) sources.delete(name);
     } else {

@@ -68,3 +68,4 @@ html[lang="fa"] .result small { text-align:right; }
   .bar .tools { gap:4px; }
   .settings-trigger, .bar .home-link { padding-inline:8px; }
 }
+#wider { margin:22px auto 0; font-size:.9rem; color:var(--brand); }
