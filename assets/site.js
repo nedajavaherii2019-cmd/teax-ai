@@ -1,6 +1,7 @@
 (() => {
   const host = document.querySelector('[data-profile-settings]');
-  if (!host) return;
+  const profile = document.querySelector('[data-profile-page]');
+  if (!host && !profile) return;
   const root = document.documentElement;
   root.dataset.localMember = '';
   const preference = key => {
@@ -9,28 +10,30 @@
   const remember = (key, value) => {
     try { localStorage.setItem(key, value); } catch {}
   };
-  const menu = document.createElement('details');
-  menu.className = 'settings-menu';
-  menu.innerHTML = `<summary class="control settings-trigger">
-    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.5"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
-    <span data-en="Profile">پروفایل</span></summary>
-    <div class="settings-panel"><section class="reading-shelf" aria-labelledby="shelf-title">
-    <h2 id="shelf-title" tabindex="-1"><span data-en="Read later">بعداً بخون</span> <span class="shelf-count"></span></h2>
-    <ul class="shelf-list"></ul><p class="shelf-empty" data-en="No saved articles yet. Use Read later beside an article title.">هنوز مقاله‌ای ذخیره نکردی. کنار عنوان مقاله روی «بعداً بخون» بزن.</p>
-    <p class="shelf-hint" data-en="Saved in this browser.">ذخیره‌شده در همین مرورگر.</p></section>
-    <section class="resume-section" aria-labelledby="resume-title"><h2 id="resume-title" data-en="Pick up where you left off">ادامه از همین‌جا</h2>
-    <p class="resume-empty" data-en="Read an article and your place will appear here automatically.">یک مقاله بخوان؛ محل مطالعه‌ات در همین مرورگر خودکار اینجا می‌ماند.</p><a class="resume-target" hidden></a></section>
-    <label for="site-language" data-en="Language">زبان</label>
-    <select class="control" id="site-language"><option lang="fa" value="fa">فارسی</option><option lang="en" value="en">English</option></select>
-    <label class="settings-theme"><span data-en="Light mode">حالت روشن</span>
-    <input type="checkbox" role="switch" id="site-light"></label></div>`;
-  host.replaceChildren(menu);
-  const language = menu.querySelector('select');
-  const light = menu.querySelector('input');
   const siteBase = new URL('../', document.currentScript.src);
+  if (host) {
+    const link = document.createElement('a');
+    link.className = 'control settings-trigger';
+    link.href = new URL('profile.html',siteBase).href;
+    link.innerHTML = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.5"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-en="Profile">پروفایل</span>';
+    host.replaceChildren(link);
+  }
+  initPhoto();
+  const language = profile?.querySelector('#site-language');
+  const light = profile?.querySelector('#site-light');
+  if (profile) {
+    const back = document.getElementById('profile-back');
+    back.addEventListener('click',event => {
+      if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (window.navigation?.canGoBack || (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1)) {
+        event.preventDefault();
+        history.back();
+      }
+    });
+  }
   const brand = document.querySelector('.mast .bar > .brand');
   if (brand) initGameLink(brand, siteBase);
-  const renderReading = initReadingGuide(menu, siteBase);
+  const renderReading = initReadingGuide(profile, siteBase);
   const strings = Array.from(document.querySelectorAll('[data-en]'), element => {
     const persian = [...element.childNodes];
     return {element, persian, english: document.createTextNode(element.dataset.en)};
@@ -43,7 +46,8 @@
   }
   function setLanguage(value) {
     const en = value === 'en';
-    root.lang = language.value = en ? 'en' : 'fa';
+    root.lang = en ? 'en' : 'fa';
+    if (language) language.value = root.lang;
     root.dir = en ? 'ltr' : 'rtl';
     for (const item of strings) {
       if (en) item.element.replaceChildren(item.english);
@@ -54,25 +58,16 @@
     document.dispatchEvent(new Event('teax:language'));
   }
   function setTheme(value) {
-    light.checked = value === 'light';
-    root.dataset.theme = light.checked ? 'light' : 'dark';
+    root.dataset.theme = value === 'light' ? 'light' : 'dark';
+    if (light) light.checked = root.dataset.theme === 'light';
   }
-  language.addEventListener('change', () => {
+  language?.addEventListener('change', () => {
     setLanguage(language.value);
     remember('language', language.value);
   });
-  light.addEventListener('change', () => {
+  light?.addEventListener('change', () => {
     setTheme(light.checked ? 'light' : 'dark');
     remember('theme', root.dataset.theme);
-  });
-  document.addEventListener('click', event => {
-    if (!event.composedPath().includes(menu)) menu.open = false;
-  });
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && menu.open) {
-      menu.open = false;
-      menu.querySelector('summary').focus();
-    }
   });
   function restore() {
     setLanguage(preference('language'));
@@ -83,6 +78,94 @@
     if (!event.key || event.key === 'language' || event.key === 'theme') restore();
   });
   restore();
+
+  function initPhoto() {
+    const key = 'teax.profile.photo';
+    const holder = profile ? profile.querySelector('.profile-avatar') : host.querySelector('.settings-trigger');
+    const icon = holder.querySelector('svg');
+    const image = holder.querySelector('img') || new Image(26,26);
+    if (!profile) {
+      image.alt = '';
+      holder.prepend(image);
+    }
+    const choose = profile?.querySelector('#photo-choose');
+    const remove = profile?.querySelector('#photo-remove');
+    function refresh() {
+      const value = preference(key) || '';
+      const saved = /^data:image\/(webp|png);base64,/.test(value);
+      if (saved) image.src = value;
+      else image.removeAttribute('src');
+      image.hidden = !saved;
+      icon.style.display = saved ? 'none' : '';
+      if (profile) {
+        choose.firstElementChild.hidden = saved;
+        choose.lastElementChild.hidden = !saved;
+        remove.hidden = !saved;
+      }
+    }
+    refresh();
+    window.addEventListener('pageshow', event => { if (event.persisted) refresh(); });
+    window.addEventListener('storage', event => { if (!event.key || event.key === key) refresh(); });
+    if (!profile) return;
+
+    const picker = profile.querySelector('#photo-file');
+    const status = profile.querySelector('#photo-status');
+    const messages = {
+      saved:['عکس ذخیره شد.','Photo saved.'],
+      removed:['عکس حذف شد.','Photo removed.'],
+      invalid:['یک عکس سالم با فرمت JPG، PNG یا WebP انتخاب کن.','Choose a valid JPG, PNG or WebP image.'],
+      size:['حجم عکس باید حداکثر ۱۲ مگابایت باشه.','Choose a photo up to 12 MB.'],
+      storage:['مرورگر نتونست تغییر رو ذخیره کنه. فضای ذخیره‌سازی رو بررسی کن.','Unable to save changes. Check your browser storage.']
+    };
+    let message = '';
+    function announce(next) {
+      message = next;
+      status.classList.toggle('error', ['invalid','size','storage'].includes(next));
+      status.textContent = next ? messages[next][root.lang === 'en' ? 1 : 0] : '';
+    }
+    document.addEventListener('teax:language', () => announce(message));
+    function save(value) {
+      try {
+        if (value) localStorage.setItem(key,value);
+        else localStorage.removeItem(key);
+      } catch {
+        announce('storage');
+        return;
+      }
+      refresh();
+      announce(value ? 'saved' : 'removed');
+    }
+    choose.addEventListener('click', () => picker.click());
+    remove.addEventListener('click', () => {
+      save(null);
+      if (remove.hidden) choose.focus();
+    });
+    picker.addEventListener('change', async () => {
+      const file = picker.files[0];
+      picker.value = '';
+      if (!file) return;
+      if (!['image/jpeg','image/png','image/webp'].includes(file.type)) return announce('invalid');
+      if (file.size > 12 * 1024 * 1024) return announce('size');
+      choose.disabled = remove.disabled = picker.disabled = true;
+      announce('');
+      let bitmap;
+      try {
+        bitmap = await createImageBitmap(file);
+        const side = Math.min(bitmap.width,bitmap.height);
+        const canvas = document.createElement('canvas');
+        canvas.width = canvas.height = 256;
+        const context = canvas.getContext('2d');
+        context.imageSmoothingQuality = 'high';
+        context.drawImage(bitmap,(bitmap.width-side)/2,(bitmap.height-side)/2,side,side,0,0,256,256);
+        save(canvas.toDataURL('image/webp',.87));
+      } catch {
+        announce('invalid');
+      } finally {
+        bitmap?.close();
+        choose.disabled = remove.disabled = picker.disabled = false;
+      }
+    });
+  }
 
   function initGameLink(brand, base) {
     const group = document.createElement('div');
@@ -96,9 +179,126 @@
     if (location.pathname === new URL(game.href).pathname) game.setAttribute('aria-current','page');
     brand.before(group);
     group.append(brand, game);
+    initCountdown(group);
   }
 
-  function initReadingGuide(menu, base) {
+  function initCountdown(group) {
+    const target = Date.parse('2027-01-21T00:00:00+03:30');
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'count-trigger';
+    trigger.setAttribute('aria-haspopup','dialog');
+    trigger.setAttribute('aria-label','روزشمار اول بهمن ۱۴۰۵');
+    trigger.setAttribute('data-en-aria-label','Countdown to January 21, 2027');
+    const shortTime = document.createElement('b');
+    shortTime.dir = 'ltr';
+    trigger.append(shortTime);
+    group.append(trigger);
+    const dialog = document.createElement('dialog');
+    dialog.className = 'count-dialog';
+    dialog.setAttribute('aria-label',trigger.getAttribute('aria-label'));
+    dialog.setAttribute('data-en-aria-label',trigger.getAttribute('data-en-aria-label'));
+    dialog.innerHTML = `
+      <div class="count-parts" role="timer" aria-live="off" dir="ltr">
+        <div role="group" aria-label="روز" data-en-aria-label="Days"><b></b></div>
+        <div role="group" aria-label="ساعت" data-en-aria-label="Hours"><b></b></div>
+        <div role="group" aria-label="دقیقه" data-en-aria-label="Minutes"><b></b></div>
+        <div role="group" aria-label="ثانیه" data-en-aria-label="Seconds"><b></b></div>
+        <div role="group" aria-label="صدم ثانیه" data-en-aria-label="Hundredths"><b></b></div>
+      </div>
+      <div class="count-actions">
+        <button type="button" class="control count-close" aria-label="بستن" data-en-aria-label="Close">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg>
+        </button>
+        <button type="button" class="control count-alarm" aria-pressed="false" aria-label="بوق پایان در این صفحه" data-en-aria-label="End chime on this page">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 5-2 6-2 8h16c0-2-2-3-2-8ZM10 20a2.5 2.5 0 0 0 4 0"/><path class="mute-line" d="M3 3l18 18"/></svg>
+        </button>
+        <span role="alert" aria-label="صدا در دسترس نیست" data-en-aria-label="Sound unavailable" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 4v.1"/></svg>
+        </span>
+      </div>`;
+    document.body.append(dialog);
+    const digits = dialog.querySelectorAll('.count-parts b');
+    const toggle = dialog.querySelector('.count-alarm');
+    const error = dialog.querySelector('[role="alert"]');
+    let audio;
+    let animation;
+    let headerVisible = true;
+    function update() {
+      cancelAnimationFrame(animation);
+      if (document.hidden || (!headerVisible && !dialog.open)) return;
+      const remaining = Math.max(0,target-Date.now());
+      const hundredths = Math.ceil(remaining/10);
+      const parts = [Math.floor(hundredths/8640000),Math.floor(hundredths/360000)%24,
+        Math.floor(hundredths/6000)%60,Math.floor(hundredths/100)%60,hundredths%100]
+        .map(value => String(value).padStart(2,'0'));
+      const time = parts.slice(0,4).join(':') + '.' + parts[4];
+      if (shortTime.textContent !== time) shortTime.textContent = time;
+      if (dialog.open) digits.forEach((digit,index) => {
+        if (digit.textContent !== parts[index]) digit.textContent = parts[index];
+      });
+      if (!remaining) {
+        toggle.hidden = true;
+        error.hidden = true;
+        return;
+      }
+      animation = requestAnimationFrame(update);
+    }
+
+    function disarm() {
+      audio?.close().catch(() => {});
+      audio = null;
+      toggle.setAttribute('aria-pressed','false');
+      trigger.classList.remove('armed');
+    }
+    toggle.addEventListener('click', async () => {
+      if (audio) return disarm();
+      if (Date.now() >= target) return update();
+      error.hidden = true;
+      toggle.disabled = true;
+      try {
+        const Audio = window.AudioContext || window.webkitAudioContext;
+        const context = audio = new Audio();
+        await context.resume();
+        if (audio !== context) return;
+        const start = context.currentTime + Math.max(0,target-Date.now())/1000;
+        const tone = context.createOscillator();
+        const volume = context.createGain();
+        tone.frequency.value = 880;
+        tone.connect(volume).connect(context.destination);
+        volume.gain.setValueAtTime(0,start);
+        volume.gain.linearRampToValueAtTime(.16,start+.02);
+        volume.gain.exponentialRampToValueAtTime(.001,start+.85);
+        tone.onended = () => { if (audio === context) disarm(); };
+        tone.start(start);
+        tone.stop(start+.9);
+        toggle.setAttribute('aria-pressed','true');
+        trigger.classList.add('armed');
+      } catch {
+        disarm();
+        error.hidden = false;
+      } finally {
+        toggle.disabled = false;
+      }
+    });
+    trigger.addEventListener('click',() => {
+      dialog.showModal();
+      update();
+    });
+    dialog.querySelector('.count-close').addEventListener('click',() => dialog.close());
+    dialog.addEventListener('close',update);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        headerVisible = entry.isIntersecting;
+        update();
+      }).observe(trigger);
+    }
+    update();
+    document.addEventListener('visibilitychange',update);
+    window.addEventListener('pagehide',disarm);
+  }
+
+  function initReadingGuide(profile, base) {
     const trails = {
       sky: {title:['سفر به فضا','A trip into space'], stops:[
         ['space-what-is-space','فضا چیست؟','What is space?'],['space-stars','درون یک ستاره','Inside a star'],['space-black-holes','مرز یک سیاه‌چاله','The edge of a black hole']]},
@@ -133,7 +333,7 @@
       } catch { return []; }
     }
     let saved = readShelf();
-    const list = menu.querySelector('.shelf-list'), shelf = menu.querySelector('.reading-shelf');
+    const list = profile?.querySelector('.shelf-list'), shelf = profile?.querySelector('.reading-shelf');
     const saveError = ['ذخیره در این مرورگر ممکن نیست.','This browser could not save the change.'];
     function change(row, status) {
       const latest = readShelf();
@@ -142,7 +342,7 @@
       catch { status.textContent = choose(saveError); return false; }
       saved = next; renderShelf(); return true;
     }
-    const shelfStatus = make('span','guide-status'); shelfStatus.setAttribute('role','status'); shelf.append(shelfStatus);
+    const shelfStatus = make('span','guide-status'); shelfStatus.setAttribute('role','status'); shelf?.append(shelfStatus);
     for (const article of document.querySelectorAll('article.entry')) {
       const permalink = article.querySelector('a.permalink'), heading = article.querySelector('h1,h2');
       if (!heading || !permalink) continue;
@@ -155,9 +355,9 @@
       button.addEventListener('click', () => { status.textContent = ''; change(row,status); });
       entries.push({row,button,article});
     }
-    function renderShelf() {
-      menu.querySelector('.shelf-count').textContent = '(' + number(saved.length) + ')';
-      menu.querySelector('.shelf-empty').hidden = saved.length !== 0;
+    function renderSavedList() {
+      profile.querySelector('.shelf-count').textContent = '(' + number(saved.length) + ')';
+      profile.querySelector('.shelf-empty').hidden = saved.length !== 0;
       list.replaceChildren();
       for (const row of saved) {
         const item = make('li'), title = row.slice(1), remove = make('button','shelf-remove');
@@ -169,8 +369,20 @@
             ((list.children[position] || list.lastElementChild)?.querySelector('button') || shelf.querySelector('h2')).focus();
           }
         });
-        item.append(link(articleURL(row[0]),title),remove); list.append(item);
+        const articleLink = link(articleURL(row[0]),title);
+        const thumbnail = make('img');
+        thumbnail.loading = 'lazy';
+        thumbnail.alt = '';
+        thumbnail.width = 88;
+        thumbnail.height = 48;
+        thumbnail.addEventListener('error',()=>thumbnail.remove());
+        thumbnail.src = new URL('assets/cards/' + row[0] + '.png',base).href;
+        articleLink.prepend(thumbnail);
+        item.append(articleLink,remove); list.append(item);
       }
+    }
+    function renderShelf() {
+      if (profile) renderSavedList();
       for (const {row,button} of entries) {
         const active = saved.some(item => item[0] === row[0]);
         button.setAttribute('aria-pressed',String(active));
@@ -219,7 +431,7 @@
     return () => { renderShelf(); renderTrails(); renderResume(); };
 
     function initResume() {
-      const key = 'teax.resume.v1', target = menu.querySelector('.resume-target'), empty = menu.querySelector('.resume-empty');
+      const key = 'teax.resume.v1', target = profile?.querySelector('.resume-target'), empty = profile?.querySelector('.resume-empty');
       const readPoint = () => {
         try {
           const point = JSON.parse(localStorage.getItem(key));
@@ -230,6 +442,7 @@
         return null;
       };
       function show() {
+        if (!target) return;
         const point=readPoint(); target.hidden=!point; empty.hidden=!!point;
         if (!point) { target.removeAttribute('href');return; }
         target.href=articleURL(point.row[0])+'#resume-'+point.block+'-'+point.percent;
@@ -239,7 +452,7 @@
       const guideLine=()=>Math.round(Math.min(innerHeight*.35,230));
       let timer=0, restoring=false;
       function save() {
-        if (restoring || menu.open || document.visibilityState==='hidden') return;
+        if (restoring || document.visibilityState==='hidden') return;
         const line=guideLine();
         for (const entry of entries) {
           const rect=entry.article.getBoundingClientRect();
@@ -273,7 +486,7 @@
         const ready=()=>{if(!restorePoint())queue();};
         if (document.readyState==='complete') ready(); else window.addEventListener('load',ready,{once:true});
       }
-      menu.addEventListener('toggle',()=>{if(menu.open)show();});
+      if (!profile) return show;
       window.addEventListener('storage',event=>{if(!event.key || event.key===key)show();});
       window.addEventListener('pageshow',show);
       return show;

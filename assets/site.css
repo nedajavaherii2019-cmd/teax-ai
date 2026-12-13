@@ -31,7 +31,6 @@ button, select { cursor: pointer; }
 .brand b span { color: var(--muted); font-weight: 500; }
 .brand-game { display:flex; align-items:center; gap:clamp(6px,1.5vw,16px); direction:rtl; position:relative; }
 html[dir="ltr"] .mast .bar:has(.brand-game) { flex-direction:row-reverse; }
-html[dir="ltr"] .mast .bar:has(.brand-game) .settings-panel { inset-inline-end:auto; inset-inline-start:0; }
 .game-link { display:inline-flex; align-items:center; justify-content:center; gap:7px; direction:ltr; min-width:44px; min-height:44px; padding:0 12px; border:1px solid var(--line); border-radius:24px; background:var(--surface); color:var(--brand); font-size:.8rem; white-space:nowrap; }
 .game-link:hover { border-color:var(--brand); }
 @media(max-width:600px) { .game-link { padding:0; } .game-link span { display:none; } }
@@ -51,15 +50,8 @@ html[dir="ltr"] .mast .bar:has(.brand-game) .settings-panel { inset-inline-end:a
 .moon, [data-theme="light"] .sun { display: none; }
 [data-theme="light"] .moon { display: block; }
 .profile-wrap { position: relative; }
-.settings-menu { position: relative; }
-.settings-trigger { list-style: none; cursor: pointer; gap: 7px; }
-.settings-trigger::-webkit-details-marker { display: none; }
-.settings-menu[open] .settings-trigger { border-color: var(--brand); color: var(--brand); }
-.settings-panel { position: absolute; inset-inline-end: 0; top: calc(100% + 7px); z-index: 12; display: grid; gap: 9px; width: min(15rem, calc(100vw - 32px)); padding: 16px; border: 1px solid var(--line); border-radius: 12px; color: var(--text); background: var(--surface); box-shadow: var(--shadow); }
-.settings-panel label { font-weight: 600; font-size: .9rem; }
-.settings-panel select { width: 100%; }
-.settings-theme { display: flex; align-items: center; justify-content: space-between; min-height: 44px; cursor: pointer; }
-.settings-theme input { accent-color: var(--brand); width: 20px; height: 20px; }
+.settings-trigger { gap:7px; }
+.settings-trigger img { width:26px; height:26px; flex:none; border-radius:50%; object-fit:cover; }
 .panel { position: absolute; inset-inline-end: 0; z-index: 5; top: calc(100% + 9px); width: min(272px, calc(100vw - 40px)); border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow); border-radius: 12px; padding: 16px; }
 .panel input { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--line); padding: 7px 10px; border-radius: 6px; }
 .panel small { display: block; color: var(--muted); margin-block: 5px 12px; }
@@ -246,12 +238,11 @@ html[dir="ltr"] .mast .bar:has(.brand-game) .settings-panel { inset-inline-end:a
 .trail-card a, .trail-nav a, .shelf-list a, .guess > a { display:inline-flex; align-items:center; min-height:44px; color:var(--brand); text-decoration:underline; text-underline-offset:.2em; }
 .trail-nav { margin-block:14px; }
 .trail-nav div, .guess-choices { display:flex; flex-wrap:wrap; gap:6px 16px; }
-.settings-panel { max-height: min(72vh, 36rem); overflow-y:auto; }
 .reading-shelf { border-block-end:1px solid var(--line); padding-block-end:8px; }
 .reading-shelf h2 { font-size:1rem; margin:0; color:var(--text); }
 .guess summary { cursor:pointer; padding-block:10px; min-height:44px; font-weight:700; }
 .shelf-hint, .shelf-empty { font-size:.85rem; }
-.shelf-list { list-style:none; margin:0; padding:0; max-height:min(30vh,14rem); overflow-y:auto; }
+.shelf-list { list-style:none; margin:0; padding:0; }
 .shelf-list li { display:flex; align-items:center; justify-content:space-between; gap:8px; border-block-end:1px solid var(--line); }
 .shelf-list a { overflow-wrap:anywhere; }
 .shelf-remove { flex-shrink:0; border:0; background:transparent; color:var(--muted); padding:5px 8px; min-height:44px; }
@@ -266,3 +257,25 @@ html[dir="ltr"] .mast .bar:has(.brand-game) .settings-panel { inset-inline-end:a
 .guess-choices button { text-align:start; }
 .guess .guess-result:not(:empty) { margin-block:10px 0; }
 .guess .guess-result:empty { display:none; }
+.count-trigger { min-width:44px; min-height:44px; padding:4px 11px; border-radius:24px; border:1px solid var(--line); color:var(--brand); background:var(--surface); }
+.count-trigger:hover,.count-trigger.armed { border-color:var(--brand); background:var(--elevated); }
+.count-trigger b { font:600 .95rem/1.25 Tahoma,Arial,sans-serif; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.count-dialog { background:var(--surface); border:1px solid var(--line); border-radius:22px; box-shadow:var(--shadow); color:var(--text); width:min(480px,calc(100% - 24px)); max-width:none; padding:clamp(14px,4vw,24px); }
+.count-dialog::backdrop { background:#04111ac9; }
+.count-parts { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:clamp(4px,1.4vw,10px); text-align:center; }
+.count-parts div { padding:16px 0; background:var(--bg); border-radius:12px; }
+.count-parts b { font:600 clamp(1.25rem,6vw,2.15rem)/1.3 Tahoma,Arial,sans-serif; font-variant-numeric:tabular-nums; }
+.count-parts div:last-child { color:var(--brand); }
+.count-actions { display:flex; gap:12px; align-items:center; justify-content:center; margin-top:18px; }
+.count-actions .control { width:44px; padding:0; border-radius:50%; }
+.count-actions svg { display:block; width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.count-actions [role="alert"] { color:var(--brand); }
+.count-alarm[aria-pressed="true"] { background:var(--brand); color:var(--bg); }
+.count-alarm[aria-pressed="true"] .mute-line { display:none; }
+@media(max-width:600px) {
+  .brand-game:has(.count-trigger) { gap:6px; }
+  .count-trigger { padding-inline:8px; }
+  .count-trigger b { font-size:clamp(.78rem,3.8vw,.9rem); }
+  .bar:has(.count-trigger) .brand-game { justify-content:flex-start; }
+  .bar:has(.count-trigger) .tools { margin-inline-start:auto; }
+}
