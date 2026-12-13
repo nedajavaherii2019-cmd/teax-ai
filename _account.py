@@ -17,7 +17,7 @@ ASSETS.update({"assets/bridges.js", "assets/star-colours.svg", "assets/s2-orbit.
 ASSETS.update(item.relative_to(ROOT).as_posix() for item in (ROOT / "assets/cards").glob("*.png"))
 ASSETS.update({"assets/game.css", "assets/game-engine.js", "assets/game.js"})
 ASSETS.update({"assets/web.css", "assets/web.js", "assets/sky.webp", "assets/library.json",
-               "assets/edition.js", "assets/studio.js", "assets/desk.css", "updates.json", "sitemap.xml", "robots.txt"})
+               "assets/edition.js", "assets/studio.js", "assets/desk.css", "assets/profile.css", "updates.json", "sitemap.xml", "robots.txt"})
 
 
 def create_app():
