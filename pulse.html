@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-en="Pulse Range | TEAX AI">میدان پالس | تیکس</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/arcade.css">
+  <script defer src="assets/site.js"></script>
+  <script defer src="assets/pulse-art.js"></script>
+  <script defer src="assets/pulse.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-en="Skip to game">رفتن به بازی</a>
+  <header class="mast"><div class="wrap bar">
+    <a class="brand" href="index.html" aria-label="خانهٔ تیکس" data-en-aria-label="TEAX home"><span class="brand-mark" aria-hidden="true"></span><b>TEAX <span>AI</span></b></a>
+    <div data-profile-settings></div>
+  </div></header>
+  <main id="main" class="wrap range" tabindex="-1">
+    <div class="arc-heading">
+      <div><small lang="en" dir="ltr">02 / PULSE RANGE</small><h1 data-en="Pulse Range">میدان پالس</h1></div>
+      <a class="control" href="arcade.html" data-en="Choose a game">انتخاب بازی</a>
+    </div>
+    <div class="modes">
+      <div class="switches" role="group" aria-label="حالت بازی" data-en-aria-label="Game mode">
+        <button type="button" data-mode="battle" aria-pressed="true" data-en="Battle">نبرد</button>
+        <button type="button" data-mode="free" aria-pressed="false" data-en="Practice">تمرین آزاد</button>
+        <button type="button" data-mode="rush" aria-pressed="false" data-en="45-second run">چالش ۴۵ ثانیه‌ای</button>
+      </div>
+      <div class="best" id="challengeBest" hidden><span data-en="Challenge best">رکورد چالش</span> <b id="best" dir="ltr">0</b></div>
+      <div id="stageInfo" role="status">
+        <span data-en="Stage">مرحله</span> <b id="stageNumber" dir="ltr">1 / 3</b>
+        <span data-en="Damage per hit">آسیب هر برخورد</span> <b id="damage" dir="ltr">10</b>
+      </div>
+    </div>
+    <section class="arena" id="arena" aria-label="زمین تمرین" data-en-aria-label="Practice arena">
+      <div class="scoreline">
+        <div><span data-en="Points">امتیاز</span><b id="points">0</b></div>
+        <div><span id="hitLabel">باقی‌مانده</span><b id="hits">3</b></div>
+        <div><span data-en="Accuracy">دقت</span><b id="accuracy" dir="ltr">—</b></div>
+        <b id="time" dir="ltr" hidden>∞</b>
+        <div id="life"><label for="health" data-en="Health">جان</label><b id="healthValue">100</b><meter id="health" min="0" max="100" low="40" high="70" optimum="100" value="100"></meter></div>
+        <button type="button" class="icon-tool" id="sound" aria-label="صدای بازی" data-en-aria-label="Game sound" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9z"/><path class="audible" d="M16 9q3 3 0 6m3-9q6 6 0 12"/><path class="silent" d="m16 9 6 6m-6 0 6-6"/></svg>
+        </button>
+        <button type="button" class="icon-tool" id="pause" aria-label="مکث" data-en-aria-label="Pause" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg>
+        </button>
+        <button type="button" class="icon-tool" id="expand" aria-label="تمام‌صفحه" data-en-aria-label="Fullscreen" aria-pressed="false" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
+        </button>
+      </div>
+      <div class="view">
+        <canvas id="range" width="960" height="480" tabindex="0" dir="ltr" aria-label="میدان سه‌بعدی ربات‌ها" data-en-aria-label="3D robot arena" aria-describedby="help"></canvas>
+        <div id="stick" role="img" aria-label="دستهٔ حرکت" data-en-aria-label="Movement stick"><span></span></div>
+        <button type="button" id="zoom" dir="ltr" aria-label="زوم سه‌برابری" data-en-aria-label="Triple zoom" aria-pressed="false" hidden>3×</button>
+        <button type="button" id="trigger" aria-label="شلیک" data-en-aria-label="Fire">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/><circle cx="12" cy="12" r="1.5"/></svg>
+        </button>
+        <div class="notice" id="notice"></div>
+        <div class="veil" id="veil" hidden>
+          <div><h2 id="state"></h2><p id="result" role="status"></p><button class="primary" type="button" id="again"></button></div>
+        </div>
+      </div>
+      <div class="deck">
+        <div class="emitters" role="group" aria-label="انتخاب سلاح بازی" data-en-aria-label="Choose a weapon">
+          <button type="button" data-kit="0" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2v6m0 8v6M2 12h6m8 0h6"/></svg><span data-en="Falcon">شاهین</span></button>
+          <button type="button" data-kit="1" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18 16 6m-6 13L20 9M3 13l9-9"/></svg><span data-en="Thunder">تندر</span></button>
+          <button type="button" data-kit="2" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 10 17H2zM12 3v10m-10 7 10-7 10 7"/></svg><span data-en="Atlas">اطلس</span></button>
+          <button type="button" data-kit="3" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v6m0 6v6M3 12h6m6 0h6"/></svg><span data-en="Sniper">اسنایپر</span></button>
+          <button type="button" data-kit="4" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v5H11l-2 8H4l2-8H3Zm8 5v3h4l1-3"/></svg><span data-en="Pistol">کلت</span></button>
+          <button type="button" data-kit="5" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h4v4h3V4h4v4h3V4h4v8l-2 2v6H5v-6l-2-2zM10 20v-4a2 2 0 0 1 4 0v4"/></svg><span data-en="Bastion">دژ</span></button>
+        </div>
+        <button type="button" class="reset" id="reset" data-en="Reset">از نو</button>
+      </div>
+    </section>
+    <p id="tip"></p>
+    <p data-score-error role="alert" hidden data-en="Points could not be saved to your profile.">مرورگر نتونست امتیازها رو در پروفایل ذخیره کنه.</p>
+    <p id="battleHelp" data-en="Battle 3, 5 and then 8 robots. Each stage starts with full health. If you lose, retry the same stage with your earlier score.">اول با ۳ ربات، بعد با ۵ و آخر با ۸ ربات بازی می‌کنی. هر مرحله با جان کامل شروع می‌شه. اگه ببازی، می‌تونی همون مرحله رو با امتیاز مراحل قبلی تکرار کنی.</p>
+    <p id="help" data-en="Move with WASD or the stick. Drag or use the arrow keys to look around. Click, tap or press Space to fire at the center. Switch with 1–6, pause with P.">برای حرکت از WASD یا دستهٔ سمت چپ استفاده کن. با کشیدن تصویر یا کلیدهای جهت‌دار دوربین رو بچرخون. با کلیک، لمس یا کلید فاصله به مرکز تصویر شلیک کن. انتخاب سلاح با ۱ تا ۶ و مکث با P.</p>
+    <noscript>برای بازی جاوااسکریپت را فعال کن.</noscript>
+  </main>
+</body>
+</html>

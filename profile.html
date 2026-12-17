@@ -27,7 +27,7 @@
       </label>
       <div>
         <h1 data-en="My profile">پروفایل من</h1>
-        <p data-en="Your photo, preferences and reading list are saved only in this browser.">عکس، تنظیمات و فهرست مطالعه‌ات فقط در همین مرورگر ذخیره می‌شن.</p>
+        <p data-en="Your photo, preferences, scores and reading list are saved in this browser.">عکس، تنظیمات، امتیازها و فهرست مطالعه‌ات در همین مرورگر ذخیره می‌شن.</p>
         <div class="photo-actions">
           <input type="file" id="photo-file" accept="image/jpeg,image/png,image/webp" hidden>
           <button type="button" class="control" id="photo-choose">
@@ -40,6 +40,34 @@
       </div>
     </div>
     <div class="profile-grid">
+      <section class="game-scores" data-game-scores aria-labelledby="scores-title">
+        <div class="score-heading">
+          <h2 id="scores-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v5a6 6 0 0 1-12 0zM6 5H2v2q0 5 6 5m10-7h4v2q0 5-6 5m-4 2v5m-5 2h10"/></svg><span data-en="Game points">امتیاز بازی‌ها</span></h2>
+          <a class="profile-action" href="arcade.html" data-en="Play">انتخاب بازی</a>
+        </div>
+        <div class="score-summary">
+          <div class="score-total"><span data-en="All-time points">مجموع امتیازها</span><b data-score="total" dir="ltr">—</b></div>
+          <dl class="score-breakdown">
+            <div><dt data-en="Battle">نبرد</dt><dd data-score="battle" dir="ltr">—</dd></div>
+            <div><dt data-en="Practice">تمرین آزاد</dt><dd data-score="free" dir="ltr">—</dd></div>
+            <div><dt data-en="45-second run">چالش ۴۵ ثانیه‌ای</dt><dd data-score="rush" dir="ltr">—</dd></div>
+            <div><dt data-en="Spore Sprint">قارچ‌نورد</dt><dd data-score="spore" dir="ltr">—</dd></div>
+          </dl>
+        </div>
+        <p><span data-en="Best 45-second run:">رکورد چالش ۴۵ ثانیه‌ای:</span> <b data-score="best" dir="ltr">—</b></p>
+        <p data-en="Each coin counts as one point. Losing or restarting never reduces your total.">هر سکه یک امتیازه. باخت یا شروع دوباره چیزی از مجموع امتیازها کم نمی‌کنه.</p>
+        <details class="score-backup">
+          <summary data-en="Back up or restore points">پشتیبان‌گیری و بازیابی امتیازها</summary>
+          <p data-en="Save a copy before changing devices or clearing browser data. Restoring keeps the larger total for each mode.">قبل از تغییر دستگاه یا پاک کردن داده‌های مرورگر، یک نسخه بگیر. هنگام بازیابی، عدد بزرگ‌تر هر بخش حفظ می‌شه.</p>
+          <div class="score-tools">
+            <button type="button" class="control" id="scores-export" data-en="Save backup">دریافت پشتیبان</button>
+            <button type="button" class="control" id="scores-import" data-en="Restore from file">بازیابی از فایل</button>
+            <input type="file" id="scores-file" accept="application/json,.json" hidden>
+          </div>
+          <p role="status" id="scores-status"></p>
+        </details>
+        <p data-score-error role="alert" hidden data-en="Game points are unavailable. Check browser storage.">ذخیره یا نمایش امتیازها ممکن نیست. فضای ذخیره‌سازی مرورگر رو بررسی کن.</p>
+      </section>
       <section class="preferences" aria-labelledby="prefs-title">
         <h2 id="prefs-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg><span data-en="Preferences">تنظیمات</span></h2>
         <div class="setting-row">
