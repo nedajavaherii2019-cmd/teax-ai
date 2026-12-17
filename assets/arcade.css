@@ -58,8 +58,7 @@
 .arena svg { width:21px; height:21px; stroke:currentColor; fill:none; stroke-linecap:round; stroke-linejoin:round; stroke-width:1.8; }
 #sound[aria-pressed="true"] .silent,#sound[aria-pressed="false"] .audible {display:none}
 .view { position:relative; background:#6f9aa4; }
-#range { width:100%; aspect-ratio:2; display:block; cursor:grab; touch-action:none; outline-offset:-3px; user-select:none; -webkit-user-select:none; }
-#range:active { cursor:grabbing; }
+#range { width:100%; aspect-ratio:2; display:block; cursor:crosshair; touch-action:none; outline-offset:-3px; user-select:none; -webkit-user-select:none; }
 #stick,.arena #trigger { position:absolute; bottom:6%; display:grid; place-items:center; border-radius:50%; touch-action:none; user-select:none; -webkit-user-select:none; background:#1021348a; border:2px solid #ffffffa8; box-shadow:0 3px 12px #0003; cursor:pointer; }
 #stick { left:4%; width:clamp(62px,11%,96px); aspect-ratio:1; }
 #stick span { display:block; width:45%; aspect-ratio:1; border-radius:50%; background:#e8f7faeb; pointer-events:none; box-shadow:0 2px 4px #001d; }

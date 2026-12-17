@@ -93,6 +93,9 @@ const PulseBattle = (() => {
       tip:['دژ · مدل سنگین با بزرگ‌ترین حلقهٔ برخورد؛ هر برخورد ۱۳۵ امتیاز.','Bastion · Heavy model with the widest hit circle. 135 per hit.']}
   ];
   const held=new Set();
+  const finePointer=matchMedia('(any-pointer: fine)');
+  let mouseMode=canvas.requestPointerLock?'idle':'fallback';
+  let resumeMouse=false;
   let state,frame,previous,look,stickId,triggerId,audio,best=0;
   let strafe=0,advance=0;
   const playable=()=>state.phase==='ready'||state.phase==='play';
@@ -114,6 +117,8 @@ const PulseBattle = (() => {
   }
   function clearInput() {
     held.clear();look=null;triggerId=null;
+    if(mouseMode!=='fallback')mouseMode='idle';
+    if(document.pointerLockElement===canvas)document.exitPointerLock();
     releaseStick();
     cancelAnimationFrame(frame);
     frame=0;
@@ -154,8 +159,13 @@ const PulseBattle = (() => {
     zoomButton.hidden=state.kit!==3;
     zoomButton.disabled=paused||done;
     zoomButton.setAttribute('aria-pressed',state.zoom);
-    const hint=battle?choose('برای شروع مرحلهٔ '+(battle.stage+1)+' شلیک کن','Fire to start stage '+(battle.stage+1)):
-      timed?choose('اولین شلیک، شروع چالش','First shot starts the clock'):choose('برای چرخش، تصویر رو بکش','Drag to look around');
+    const clickToLook=finePointer.matches&&mouseMode==='idle';
+    const hint=clickToLook?choose('برای کنترل موس یک بار کلیک کن','Click once to enable mouse look'):
+      battle?choose('برای شروع مرحلهٔ '+(battle.stage+1)+' شلیک کن','Fire to start stage '+(battle.stage+1)):
+      timed?choose('اولین شلیک، شروع چالش','First shot starts the clock'):
+      mouseMode==='locked'?choose('کلیک چپ برای شلیک · Esc برای آزاد کردن موس','Left click to fire · Esc to release mouse'):
+      finePointer.matches?choose('موس رو حرکت بده و با کلیک شلیک کن','Move the mouse to aim and click to fire'):
+      choose('برای چرخش، تصویر رو بکش','Swipe to look around');
     text('notice',state.phase!=='ready'||state.zoom||state.stride||state.yaw||state.pitch?'':hint);
     if(paused||done){
       let title=choose('پایان چالش','Time’s up'),action=choose('دوباره بازی کن','Play again');
@@ -220,6 +230,7 @@ const PulseBattle = (() => {
     if(state.battle&&state.hits===state.battle.total)finish();
   }
   function finish(){
+    resumeMouse=mouseMode==='locked';
     clearInput();state.phase='done';
     if(state.mode==='rush'&&state.points>best){
       best=state.points;
@@ -229,7 +240,9 @@ const PulseBattle = (() => {
     byId('again').focus({preventScroll:true});
   }
   function pause(){
+    if(state.phase==='ready'){clearInput();paint();return;}
     if(state.phase!=='play')return;
+    resumeMouse=mouseMode==='locked';
     clearInput();state.phase='paused';paint();
     byId('again').focus({preventScroll:true});
   }
@@ -289,8 +302,49 @@ const PulseBattle = (() => {
     canvas.focus({preventScroll:true});
     element.setPointerCapture(event.pointerId);
   }
+  function mouseFallback(){
+    if(mouseMode!=='pending')return;
+    mouseMode='fallback';
+    paint();
+  }
+  function lockMouse(){
+    if(mouseMode!=='idle')return;
+    mouseMode='pending';
+    try {
+      canvas.requestPointerLock()?.catch(mouseFallback);
+    } catch { mouseFallback(); }
+  }
+  document.addEventListener('pointerlockerror',mouseFallback);
+  document.addEventListener('pointerlockchange',()=>{
+    if(document.pointerLockElement===canvas){
+      if(mouseMode!=='pending'||!playable()||document.hidden){
+        document.exitPointerLock();
+        return;
+      }
+      mouseMode='locked';
+      paint();
+    } else if(mouseMode==='locked')pause();
+  });
+  canvas.addEventListener('mousemove',event=>{
+    if(!playable()||(mouseMode!=='locked'&&mouseMode!=='fallback'))return;
+    const sensitivity=2.45/canvas.clientWidth;
+    turn(event.movementX*sensitivity,-event.movementY*sensitivity);
+    wake();
+  });
+  canvas.addEventListener('mousedown',event=>{
+    if(!playable()||event.button!==0)return;
+    event.preventDefault();
+    canvas.focus({preventScroll:true});
+    if(mouseMode==='idle')return lockMouse();
+    if(mouseMode==='pending')return;
+    triggerId='mouse';
+    shoot();
+  });
+  window.addEventListener('mouseup',event=>{
+    if(event.button===0&&triggerId==='mouse')triggerId=null;
+  });
   canvas.addEventListener('pointerdown',event=>{
-    if(!playable()||event.button!==0||look)return;
+    if(event.pointerType==='mouse'||!playable()||event.button!==0||look)return;
     capture(canvas,event);
     look={id:event.pointerId,left:event.clientX,top:event.clientY,moved:false};
   });
@@ -342,6 +396,7 @@ const PulseBattle = (() => {
     if(event.target!==document.body&&event.target!==canvas&&!arena.contains(event.target))return;
     if(event.code==='Space'&&event.target.closest('button'))return;
     const code=event.code;
+    if(code==='Escape')return pause();
     if(!['KeyW','KeyA','KeyS','KeyD','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space','KeyP','KeyZ'].includes(code)&&!/^Digit[1-6]$/.test(code))return;
     event.preventDefault();
     if(event.repeat)return;
@@ -354,7 +409,7 @@ const PulseBattle = (() => {
   });
   window.addEventListener('keyup',event=>held.delete(event.code));
   canvas.addEventListener('blur',()=>held.clear());
-  window.addEventListener('blur',()=>{if(state.phase==='ready')clearInput();else pause();});
+  window.addEventListener('blur',pause);
   window.addEventListener('pagehide',pause);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
   for(const button of modes)button.addEventListener('click',()=>{
@@ -367,13 +422,14 @@ const PulseBattle = (() => {
   });
   byId('pause').addEventListener('click',pause);
   byId('reset').addEventListener('click',()=>{reset(state.mode);canvas.focus({preventScroll:true});});
-  byId('again').addEventListener('click',()=>{
+  byId('again').addEventListener('click',event=>{
     const battle=state.battle;
     if(state.phase==='paused'){state.phase='play';paint();wake();}
     else if(battle&&!battle.health)reset('battle',battle.stage,battle.entryPoints);
     else if(battle&&battle.stage+1<PulseBattle.stageCount)reset('battle',battle.stage+1,state.points);
     else reset(state.mode);
     canvas.focus({preventScroll:true});
+    if(resumeMouse&&event.pointerType==='mouse')lockMouse();
   });
   byId('sound').addEventListener('click',()=>{
     sound=!sound;
