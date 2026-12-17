@@ -191,7 +191,9 @@
     remainder+=Math.min(.09,(now-last)/1000);last=now;
     const held=Array.from(touches.values());
     const input={left:keys.has('ArrowLeft')||keys.has('KeyA')||held.includes('left'),right:keys.has('ArrowRight')||keys.has('KeyD')||held.includes('right'),jump};
+    const previousScore=state.score;
     while(remainder>=1/60&&state.mode==='play'){SporeGame.step(state,input,1/60);input.jump=jump=false;remainder-=1/60;}
+    if(state.score>previousScore)TeaxScores.add('spore',state.score-previousScore);
     if(state.mode==='over')lostRuns=Math.min(lostRuns+1,gameOverLines.length);
     if(state.mode==='won')lostRuns=0;
     draw();hud();

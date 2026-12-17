@@ -172,9 +172,9 @@
     group.className = 'brand-game';
     const game = document.createElement('a');
     game.className = 'game-link';
-    game.href = new URL('game.html', base).href;
-    game.setAttribute('aria-label','بازی قارچ‌نورد');
-    game.setAttribute('data-en-aria-label','Play Spore Sprint');
+    game.href = new URL('arcade.html', base).href;
+    game.setAttribute('aria-label','انتخاب بازی');
+    game.setAttribute('data-en-aria-label','Choose a game');
     game.innerHTML = '<svg aria-hidden="true" width="21" height="19" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 4h10c2 0 3 2 4 5l1 5c.5 3-2 4-4 2l-3-3H9l-3 3c-2 2-4.5 1-4-2l1-5c1-3 2-5 4-5Z"/><path d="M7 7v5m-2.5-2.5h5m6-1.5h.1m2.5 3h.1"/></svg><span data-en="Game">بازی</span>';
     if (location.pathname === new URL(game.href).pathname) game.setAttribute('aria-current','page');
     brand.before(group);
@@ -546,3 +546,93 @@ const TeaxLibrary = (() => {
   return {link,articles,updates,local,count,trackArticle:id => live && hit('article_' + id)};
 })();
 
+const TeaxScores = (() => {
+  const key='teax.arcade.totals.v1', record='teax.pulse.best';
+  const modes=['battle','free','rush','spore'];
+  const panel=document.querySelector('[data-game-scores]');
+  const valid=value=>Number.isSafeInteger(value)&&value>=0&&value<=Math.floor(Number.MAX_SAFE_INTEGER/4);
+  const en=()=>document.documentElement.lang==='en';
+  function read() {
+    const previous=Number(localStorage.getItem(record));
+    const best=valid(previous)?previous:0;
+    const raw=localStorage.getItem(key);
+    const scores=raw===null?{battle:0,free:0,rush:best,spore:0}:JSON.parse(raw);
+    if(!modes.every(mode=>valid(scores?.[mode])))throw Error('Invalid totals');
+    return {...scores,best};
+  }
+  function save(scores) {
+    const {battle,free,rush,spore}=scores;
+    localStorage.setItem(key,JSON.stringify({battle,free,rush,spore}));
+  }
+  function unavailable() {
+    const warning=document.querySelector('[data-score-error]');
+    if(warning)warning.hidden=false;
+  }
+  function add(mode,amount) {
+    if(!modes.includes(mode)||!valid(amount)||!amount)return;
+    try {
+      const scores=read();
+      scores[mode]+=amount;
+      if(!valid(scores[mode]))throw Error('Total too large');
+      save(scores);
+    } catch {unavailable();}
+  }
+  function render() {
+    try {
+      const scores=read();
+      const format=new Intl.NumberFormat(en()?'en-US':'fa-IR');
+      scores.total=modes.reduce((total,mode)=>total+scores[mode],0);
+      for(const field of panel.querySelectorAll('[data-score]')) {
+        field.textContent=format.format(scores[field.dataset.score]);
+      }
+      panel.querySelector('[data-score-error]').hidden=true;
+    } catch {unavailable();}
+  }
+  if(panel) {
+    const picker=panel.querySelector('#scores-file');
+    const status=panel.querySelector('#scores-status');
+    panel.querySelector('#scores-export').addEventListener('click',()=>{
+      try {
+        const backup=JSON.stringify({format:'teax-scores-v1',scores:read()});
+        const link=document.createElement('a');
+        link.href=URL.createObjectURL(new Blob([backup],{type:'application/json'}));
+        link.download='teax-scores-'+new Date().toISOString().slice(0,10)+'.json';
+        link.click();
+        setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+        status.textContent='';
+      } catch {unavailable();}
+    });
+    panel.querySelector('#scores-import').addEventListener('click',()=>picker.click());
+    picker.addEventListener('change',async()=>{
+      const file=picker.files[0];
+      if(!file)return;
+      picker.value='';
+      let incoming;
+      try {
+        if(file.size>4096)throw Error('Invalid file');
+        const backup=JSON.parse(await file.text());
+        incoming=backup?.scores;
+        if(backup?.format!=='teax-scores-v1'||![...modes,'best'].every(mode=>valid(incoming?.[mode]))||
+          incoming.best>incoming.rush)throw Error('Invalid scores');
+      } catch {
+        status.textContent=en()?'Choose a valid Teax points backup.':'یک فایل پشتیبان معتبر از امتیازهای تیکس انتخاب کن.';
+        return;
+      }
+      try {
+        const scores=read();
+        for(const mode of modes)scores[mode]=Math.max(scores[mode],incoming[mode]);
+        save(scores);
+        if(incoming.best>scores.best)localStorage.setItem(record,String(incoming.best));
+        render();
+        status.textContent=en()?'Points restored.':'امتیازها بازیابی شدن.';
+      } catch {unavailable();}
+    });
+    window.addEventListener('pageshow',render);
+    window.addEventListener('storage',event=>{
+      if(!event.key||event.key===key||event.key===record)render();
+    });
+    document.addEventListener('teax:language',()=>{status.textContent='';render();});
+    render();
+  }
+  return {add};
+})();
